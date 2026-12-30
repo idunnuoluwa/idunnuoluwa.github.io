@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idunnuoluwa A. Adeniji — CS PhD Student, Creative Technologist & Visualization Researcher</title>
+  <title>Idunnuoluwa A. Adeniji — CS PhD Student, Creative Technologist &amp; Visualization Researcher</title>
   <meta name="description" content="Personal academic website of Idunnuoluwa A. Adeniji." />
   <meta name="color-scheme" content="light dark">
   <style>
@@ -219,6 +219,42 @@
       margin-bottom:10px;
       border:1px solid var(--border);
     }
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+      gap:14px
+    }
+    .skills .card{margin:0}
+    .skills .card h4{margin:0 0 10px}
+    .skills .chips{margin-top:0}
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:8px;
+      margin-bottom:10px
+    }
+    .gallery a:first-child{grid-column:1/-1}
+    .gallery img{
+      width:100%;
+      height:100%;
+      aspect-ratio:4/3;
+      object-fit:cover;
+      border-radius:10px;
+      border:1px solid var(--border);
+      display:block;
+      margin:0
+    }
+    .gallery a:first-child img{aspect-ratio:16/9}
+    @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
+    .gallery.pair{grid-template-columns:repeat(2,1fr)}
+    .gallery.pair a:first-child{grid-column:auto}
+    .gallery.pair a:first-child img{aspect-ratio:4/3}
+    .note{
+      color:var(--muted);
+      font-size:14px;
+      font-style:italic;
+      margin-top:6px
+    }
 
   </style>
 </head>
@@ -234,13 +270,14 @@
 
         <div class="name">
           <h1>Idunnuoluwa A. Adeniji</h1>
-          <div class="tagline">CS PhD Student @ UIC, Creative Technologist & Visualization Researcher @ EVL, Visualization Research Aide @ Argonne National Laboratory</div>
+          <div class="tagline">CS PhD Student @ UIC, Creative Technologist &amp; Visualization Researcher @ EVL, Visualization Research Aide @ Argonne National Laboratory</div>
         </div>
       </div>
       <nav>
         <a href="#about">About</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a href="#teaching">Teaching</a>
         <a href="#service">Service</a>
         <a href="#contact">Contact</a>
@@ -253,6 +290,7 @@
       <p class="meta">University of Illinois Chicago • Chicago, IL</p>
       <div class="chips">
         <span class="chip">Scientific Visualization</span>
+        <span class="chip">High-Performance Computing</span>
         <span class="chip">VR/AR/MR</span>
         <span class="chip">Human–Computer Interaction</span>
         <span class="chip">Scientific Computing</span>
@@ -261,67 +299,105 @@
         <a class="btn primary" href="Idunnuoluwa_Adeniji_Resume_2026.pdf" target="_blank">Download CV</a>
         <a class="btn" href="mailto:iaden@uic.edu">Email</a>
         <a class="btn" href="https://scholar.google.com/citations?hl=en&user=Ce83zngAAAAJ" target="_blank">Google Scholar</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Idunnuoluwa-Adeniji" target="_blank">ResearchGate</a>
         <a class="btn" href="https://github.com/idunnuoluwa" target="_blank">GitHub</a>
         <a class="btn" href="http://www.linkedin.com/in/idunnuoluwa" target="_blank">LinkedIn</a>
       </div>
     </div>
 
-<section id="about" style="margin-top:18px">
-      <h3>About</h3>
-      <p>Idunnuoluwa A. Adeniji is a PhD student in Computer Science at the University of Illinois Chicago, conducting research at the Argonne Leadership Computing Facility (ALCF), Argonne National Laboratory. Her research sits at the intersection of GPU-accelerated scientific visualization, human-computer interaction, and high-performance computing.</p>
+    <section id="about" style="margin-top:18px">
+        <h3>About</h3>
+        <p>I'm a Ph.D. student in Computer Science at the University of Illinois Chicago and a member of the Electronic Visualization Laboratory (EVL), and I conduct research with the Argonne Leadership Computing Facility (ALCF) at Argonne National Laboratory. My research sits at the intersection of scientific visualization, high-performance computing, human–computer interaction, and immersive technologies. I ask how large-scale scientific data and computational processes can be made interpretable through interactive, accessible tools.</p>
 
-      <p>Her latest project is OVA (OpenCosmo Visualization Application) — a fully client-side, WebGPU-accelerated 3D particle viewer embedded in the OpenCosmo compute portal at ALCF. OVA's rendering pipeline was migrated from WebGL2 to WebGPU, moving per-particle colormapping, filtering, and level-of-detail decimation onto GPU compute shaders. 
-        On commodity laptop hardware, WebGPU sustains 120 FPS through 82.6M cosmological particles while using roughly half the heap of the WebGL implementation — extending the interactive ceiling well beyond what browser-based rendering has previously achieved without dedicated visualization infrastructure.</p>
+        <p>My work draws on browser-based GPU rendering (WebGPU, WebGL2, WebXR), immersive platforms (Unity, Unreal Engine, Meta Quest, CAVE2), and data pipelines for HPC-scale datasets. Past and current projects include browser-based and immersive exploration of cosmological simulation data, auditing how LLM agents behave in scientific workflows, mixed-reality visualization of volumetric medical imaging, and tracked physical props in CAVE2. I hold a B.Sc. in Computational Science and Engineering from Kean University, where I graduated summa cum laude with Honors Distinction in Research.</p>
 
-      <p>She holds a B.Sc. in Computational Science and Engineering from Kean University, graduating summa cum laude with Honors Distinction in Research. She has collaborated with the ALCF Visualization Team across multiple research appointments, with work spanning browser-based GPU rendering, immersive XR environments, and large-scale scientific data exploration. 
-        Her publications appear at IEEE LDAV, IEEE eScience, and the Journal of Computational Science Education.</p>
-
-      <p>Beyond research, Idunnuoluwa is drawn to the boundary between computation and experience — particularly how real-time rendering and immersive technologies can make scientific data not just interpretable, but compelling. This conviction shapes her approach to visualization: the tools we build for science should be as engaging as they are functional.</p>
-
-      <h4 style="margin-top:14px">News</h4>
-      <ul class="list">
-         <li><time>Summer 2026:</time> Redeployed OVA fully integrated in the OpenCosmo Compute Portal</li>
-         <li><time>Summer 2026:</time> Preprint submitted to arxiv 7/17/2026</li>
-        <li><time>Summer 2026:</time> Core Values Recognition, Argonne National Laboratory.</li>
-        <li><time>Summer 2026:</time> Volunteered at Argonne Family Preview Day and Open House.</li>
-        <li><time>Summer 2026:</time> Research Aide at Argonne National Laboratory.</li>
-        <li><time>Spring 2026:</time> Poster presentation at GCASR 2026.</li>
-        <li><time>Spring 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
-        <li><time>Fall 2025:</time> Deployed ALCF OpenCosmo Visualization app.</li>
-        <li><time>Fall 2025:</time> Poster Presentation at eScience Conference 2025.</li>
-        <li><time>Fall 2025:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
-        <li><time>Summer 2025:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
-        <li><time>Spring 2025:</time> Teaching Assistant for CS 107 at UIC.</li>
-        <li><time>Spring 2025:</time> Began PhD in Computer Science at UIC.</li>
-        <li><time>Fall 2024:</time> Graduated with a B.Sc. in Computational Science and Engineering (Summa Cum Laude) from Kean University.</li>
-        <li><time>Summer 2024:</time>  Featured in ALCF News — "Summer students tackle supercomputing and AI research projects"</li>
-        <li><time>Summer 2024:</time> Presented immersive visualization work at Sandia XR Conference and KEAN Research Days.</li>
-        <li><time>Summer 2024:</time> Research Aide at Argonne Leadership Computing Facility.</li>
-        <li><time>Fall 2023:</time> Featured in ALCF News and HPCwire — "Summer interns gain hands-on experience with Argonne supercomputers".</li>
-        <li><time>Summer 2023:</time> Co-developed VR particle data timelapse series at Argonne National Lab.</li>
-        <li><time>Summer 2023:</time> Visiting undergraduate student researcher at Argonne Leadership Computing Facility.</li>
-        <li><time>Fall 2021:</time> Began BSc. at Kean University.</li>
-      </ul>
+        <p>Beyond research, I'm drawn to the boundary between computation and experience, particularly how real-time rendering and immersive technologies can make scientific data not just interpretable, but compelling. This conviction shapes my approach to visualization: the tools we build for science should be as engaging as they are functional.</p>
+        <h4 id="news" style="margin-top:14px">News</h4>
+        <ul class="list">
+          <li><time>Spring 2027:</time> Poster at the DIV Workshop (Jan 4) on mixed-reality visualization of volumetric OCT.</li>
+          <li><time>Fall 2026:</time> OpenCosmo paper accepted at The Open Journal of Astrophysics.</li>
+          <li><time>Fall 2026:</time> Judge for the ACM CHI 2027 Digital Experience Competition.</li>
+          <li><time>Fall 2026:</time> E-poster presentation at SC26; volunteered with Women in HPC.</li>
+          <li><time>Fall 2026:</time> Presented PropLink at EVL's <a href="https://www.evl.uic.edu/news/2026/2026-12-03-3039/" target="_blank">CS 428 Student XR Project Exhibition</a>.</li>
+          <li><time>Fall 2026:</time> Passed my PhD Written Comprehensive Exam (WCP).</li>
+          <li><time>Fall 2026:</time> Released a preprint on auditing behavioral detectors in agent evaluation.</li>
+          <li><time>Fall 2026:</time> Poster presentation at IEEE CLUSTER 2026.</li>
+          <li><time>Fall 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+          <li><time>Summer 2026:</time> Redeployed OVA, fully integrated in the OpenCosmo Compute Portal.</li>
+          <li><time>Summer 2026:</time> OpenCosmo preprint posted to arXiv (July 17, 2026).</li>
+          <li><time>Summer 2026:</time> Core Values Recognition, Argonne National Laboratory.</li>
+          <li><time>Summer 2026:</time> Presented OVA at the "Explore a Galaxy Cluster" exhibit and helped present how visualization pipelines run on the supercomputer at Argonne's Family Preview Day and Open House.</li>
+          <li><time>Summer 2026:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+          <li><time>Spring 2026:</time> Poster presentation at GCASR 2026.</li>
+          <li><time>Spring 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+          <li><time>Fall 2025:</time> Deployed the ALCF OpenCosmo Visualization Application.</li>
+          <li><time>Fall 2025:</time> Poster Presentation at eScience Conference 2025.</li>
+          <li><time>Fall 2025:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+          <li><time>Summer 2025:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+          <li><time>Spring 2025:</time> Teaching Assistant for CS 107 at UIC.</li>
+          <li><time>Spring 2025:</time> Began PhD in Computer Science at UIC.</li>
+          <li><time>Fall 2024:</time> Graduated with a B.Sc. in Computational Science and Engineering (Summa Cum Laude) from Kean University.</li>
+          <li><time>Summer 2024:</time> Featured in ALCF News — "Summer students tackle supercomputing and AI research projects".</li>
+          <li><time>Summer 2024:</time> Presented immersive visualization work at Sandia XR Conference and KEAN Research Days.</li>
+          <li><time>Summer 2024:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+          <li><time>Fall 2023:</time> Featured in ALCF News and HPCwire — "Summer interns gain hands-on experience with Argonne supercomputers".</li>
+          <li><time>Summer 2023:</time> Co-developed VR particle data timelapse series at Argonne National Lab.</li>
+          <li><time>Summer 2023:</time> Visiting undergraduate student researcher at the Argonne Leadership Computing Facility.</li>
+          <li><time>Fall 2021:</time> Began B.Sc. at Kean University.</li>
+        </ul>
     </section>
 
     <section id="contact" style="margin-top:18px">
-      <h3>Contact</h3>
-      <div>
-        <div><b>Email:</b> <a href="mailto:iaden@uic.edu">iaden@uic.edu</a></div>
-        <div><b>Location:</b> Chicago, IL</div>
-        <div><b>Open to:</b> Research collaborations, Journal review, Industry internships</div>
-      </div>
+        <h3>Contact</h3>
+        <div>
+          <div><b>Email:</b> <a href="mailto:iaden@uic.edu">iaden@uic.edu</a></div>
+          <div><b>Office:</b> EVL UIC</div>
+          <div><b>Location:</b> Chicago, IL</div>
+          <div><b>Open to:</b> Research collaborations, Journal review, Mentoring, Industry internships</div>
+        </div>
     </section>
-  
 
     <section id="publications" style="margin-top:18px">
       <h3>Publications</h3>
+
       <div class="card pub">
-        <div class="title">Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience</div>
-        <div class="authors">Idunnuoluwa Adeniji et al.</div>
-        <div class="meta">Journal of Computational Science Education</div>
-        <div class="links"><a href="https://doi.org/10.22369/issn.2153-4136/15/1/7" target="_blank">Paper</a></div>
+        <div class="title">OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations</div>
+        <div class="authors">Patrick R. Wells, Michael Buehlmann, Patricia Larsen, William M. Hicks, Manpreet Dhillon, Idunnuoluwa A. Adeniji, Katrin Heitmann, Salman Habib, et al.</div>
+        <div class="meta">The Open Journal of Astrophysics, 2026</div>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2607.16059" target="_blank">arXiv</a>
+          <a href="https://astro.theoj.org/article/177523-opencosmo-community-portal-and-analysis-framework-for-flagship-cosmological-simulations" target="_blank">The Open Journal of Astrophysics</a>
+        </div>
       </div>
+
+      <div class="card pub">
+        <div class="title">What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation</div>
+        <div class="authors">Idunnuoluwa Adeniji, Shilpika, Michael E. Papka</div>
+        <div class="meta">Preprint, 2026</div>
+        <div class="links"><a href="https://arxiv.org/abs/2610.30491" target="_blank">arXiv</a></div>
+      </div>
+
+      <div class="card pub">
+        <div class="title">OpenCosmo Visualization Application: Migrating a Client-Side Cosmological Particle Viewer from WebGL2 to WebGPU</div>
+        <div class="authors">Idunnuoluwa Adeniji, Joseph A. Insley, Michael E. Papka</div>
+        <div class="meta">IEEE CLUSTER 2026</div>
+        <div class="links"><a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank">Paper</a></div>
+      </div>
+
+      <div class="card pub">
+        <div class="title">OpenCosmo Visualization: In-Browser Exploration of Cosmological Particle Data</div>
+        <div class="authors">Idunnuoluwa A. Adeniji, Joseph A. Insley, Michael E. Papka</div>
+        <div class="meta">SC26 (e-poster)</div>
+        <div class="links"><a href="https://sc26.supercomputing.org/proceedings/eposters/eposter_files/int_post103s2-file3.pdf" target="_blank">Paper</a></div>
+      </div>
+
+      <div class="card pub">
+        <div class="title">Interactive Exploration of HACC Cosmology Data using WebXR</div>
+        <div class="authors">Idunnuoluwa Adeniji et al.</div>
+        <div class="meta">eScience 2025</div>
+        <div class="links"><a href="https://ieeexplore.ieee.org/document/11181541" target="_blank">Paper</a></div>
+      </div>
+
       <div class="card pub">
         <div class="title">Exploring Large-Scale Scientific Data in Virtual Reality</div>
         <div class="authors">Idunnuoluwa Adeniji et al.</div>
@@ -329,27 +405,80 @@
         <div class="links"><a href="https://www.computer.org/csdl/proceedings-article/ldav/2024/169200a075/22gEhU9bfyg" target="_blank">Paper</a></div>
       </div>
 
-       <div class="card pub">
-        <div class="title">Interactive Exploration of HACC Cosmology Data using WebXR</div>
+      <div class="card pub">
+        <div class="title">Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience</div>
         <div class="authors">Idunnuoluwa Adeniji et al.</div>
-        <div class="meta">eScience 2025</div>
-        <div class="links"><a href="https://ieeexplore.ieee.org/document/11181541" target="_blank">Paper</a></div>
+        <div class="meta">Journal of Computational Science Education</div>
+        <div class="links"><a href="https://doi.org/10.22369/issn.2153-4136/15/1/7" target="_blank">Paper</a></div>
       </div>
-      
-       <div class="card pub">
-        <div class="title">OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations</div>
-        <div class="authors">Patrick R. Wells, Michael Buehlmann, Patricia Larsen, William M. Hicks, Manpreet Dhillon, Idunnuoluwa A. Adeniji, Katrin Heitmann, Salman Habib, et al.</div>
-        <div class="meta">arXiv 2026 • Argonne National Laboratory & University of Illinois Chicago</div>
-        <div class="links"><a href="https://arxiv.org/abs/2607.16059v1" target="_blank">Paper</a></div>
-      </div>
-    </section>
-
-    <section id="projects" style="margin-top:18px">
-
     </section>
 
     <section id="projects" style="margin-top:18px">
       <h3>Projects</h3>
+
+      <div class="card project-card">
+        <img 
+          src="assets/images/projects/vis-app.png" 
+          alt="OpenCosmo Visualization Application interface for HACC data exploration"
+        >
+        <h4>OpenCosmo Visualization Application (OVA)</h4>
+        <div class="meta">
+          Browser-based WebXR tool for exploring HACC cosmology data, integrated into the ALCF OpenCosmo portal and deployed in Fall 2025. I designed and developed it, and in 2026 migrated its rendering pipeline from WebGL2 to WebGPU. The WebGPU backend sustains 120 FPS up to 82.6M particles with about half the memory of the WebGL2 version, which loses its rendering context past roughly 50M particles (benchmarked on an NVIDIA RTX 4060 Laptop GPU). Presented at IEEE CLUSTER 2026, SC26, GCASR 2026, and eScience 2025.
+        </div>
+        <div class="links">
+          <a href="https://cosmoexplorer.alcf.anl.gov/tasks/visualize-halo-query" target="_blank">Web application</a>
+          <a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank">CLUSTER 2026 paper</a>
+          <a href="https://arxiv.org/abs/2607.16059" target="_blank">OpenCosmo paper</a>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <h4>Mixed-Reality Visualization and Registration of Volumetric Optical Coherence Tomography</h4>
+        <div class="meta">
+          Poster at the DIV Workshop, January 4, 2027. Part of the I³ (Image, Insight, Intervention: AI for Medical Imaging) project.
+        </div>
+        <div class="links">
+          <a href="https://mpapka.github.io/projects/i3/" target="_blank">Project overview</a>
+        </div>
+      </div>
+
+      <div class="card project-card">
+        <h4>Auditing Behavioral Detectors in Agent Evaluation</h4>
+        <div class="meta">
+          Examines whether the detectors used to evaluate LLM agents match what agent traces actually show.
+        </div>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2610.30491" target="_blank">Preprint</a>
+        </div>
+        <div class="note">An audit and visualization toolkit for scientists' own agent traces is in development.</div>
+      </div>
+
+      <div class="card project-card">
+         <div class="gallery">
+          <a href="assets/images/projects/Prop1.jpg" target="_blank"><img src="assets/images/projects/Prop1.jpg" alt="PropLink in the CAVE2 at EVL, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop2.jpg" target="_blank"><img src="assets/images/projects/prop2.jpg" alt="PropLink in the CAVE2 at EVL, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop3.jpg" target="_blank"><img src="assets/images/projects/prop3.jpg" alt="PropLink in the CAVE2 at EVL, photo 3" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop4.jpg" target="_blank"><img src="assets/images/projects/prop4.jpg" alt="PropLink in the CAVE2 at EVL, photo 4" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop5.jpg" target="_blank"><img src="assets/images/projects/prop5.jpg" alt="PropLink in the CAVE2 at EVL, photo 5" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/pop6.jpg" target="_blank"><img src="assets/images/projects/pop6.jpg" alt="PropLink in the CAVE2 at EVL, photo 6" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop7.jpg" target="_blank"><img src="assets/images/projects/prop7.jpg" alt="PropLink in the CAVE2 at EVL, photo 7" loading="lazy" onerror="this.parentElement.remove()"></a>
+        </div>
+          <h4>PropLink</h4>
+        <div class="meta">
+          Lets users bring their own physical prop into the CAVE2 and pair it as a tracked controller. Users paint across the full CAVE2 wall with a tracked 3D-printed brush and palette, and a small user study on a batting scene asked how a held prop should be shown on the screens. Built with Aaqel Shaik at EVL for CS 428.
+        </div>
+      </div>
+
+      <div class="card project-card">
+          <div class="gallery pair">
+          <a href="assets/images/projects/sparky1.jpg" target="_blank"><img src="assets/images/projects/sparky1.jpg" alt="Sparky, a Misty II social robot, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/sparky2.jpg" target="_blank"><img src="assets/images/projects/sparky2.jpg" alt="Sparky, a Misty II social robot, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
+        </div>
+        <h4>Sparky: A Social Robot for Campus Public Spaces</h4>
+        <div class="meta">
+          A Misty II robot that gives students a quick break between classes. Passersby say a number for a pep talk, a dance, directions to their class, or a breathing break, and Sparky stays quiet until someone chooses to engage. I built its speech recognition and proximity sensing in Python and brought the team's features together into one workflow (team project, CS 531).
+        </div>
+      </div>
 
       <div class="card project-card">
         <img 
@@ -359,22 +488,6 @@
         <h4>Exploring Large-Scale Scientific Data in Virtual Reality</h4>
         <div class="meta">
           Unity-based VR tool for HACC cosmology data exploration.
-        </div>
-        
-      </div>
-
-      <div class="card project-card">
-        <img 
-          src="assets/images/projects/vis-app.png" 
-          alt="WebXR interface for HACC data exploration"
-        >
-        <h4>Interactive Exploration of HACC Data Using WebXR</h4>
-        <div class="meta">
-         OVA (OpenCosmo Visualization Application) — a fully client-side, WebGPU-accelerated 3D particle viewer embedded in the OpenCosmo Compute Portal. Migrated from WebGL2 to WebGPU, sustaining 120 FPS through 82.6M cosmological particles at roughly half the heap usage of the WebGL implementation.
-        </div>
-        <div class="links">
-        <a href="https://cosmoexplorer.alcf.anl.gov/tasks/visualize-halo-query" target="_blank">Web application</a><br>
-          <a href="https://arxiv.org/abs/2607.16059" target="_blank">Paper</a>
         </div>
       </div>
 
@@ -399,7 +512,53 @@
           Developed immersive timelapse visualizations of particle data using ParaView and Unity.
         </div>
       </div>
-  </section>
+    </section>
+
+    <section id="skills" style="margin-top:18px">
+      <h3>Skills</h3>
+      <div class="skills">
+        <div class="card">
+          <h4>Languages</h4>
+          <div class="chips">
+            <span class="chip">Python</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">C#</span>
+            <span class="chip">C++</span>
+            <span class="chip">Java</span>
+            <span class="chip">WGSL</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Web Graphics</h4>
+          <div class="chips">
+            <span class="chip">WebGPU</span>
+            <span class="chip">WebGL2</span>
+            <span class="chip">WebXR</span>
+            <span class="chip">WebAssembly</span>
+            <span class="chip">Babylon.js</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Immersive &amp; Engines</h4>
+          <div class="chips">
+            <span class="chip">Unity</span>
+            <span class="chip">Unreal Engine</span>
+            <span class="chip">Meta Quest</span>
+            <span class="chip">Apple Vision Pro</span>
+            <span class="chip">CAVE2</span>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Data &amp; Scientific Computing</h4>
+          <div class="chips">
+            <span class="chip">ParaView</span>
+            <span class="chip">Apache Parquet</span>
+            <span class="chip">Apache Arrow</span>
+            <span class="chip">HPC data pipelines</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
   <section id="resume" style="margin-top:18px">
     <h3>Resume</h3>
@@ -429,21 +588,23 @@
       <section id="teaching">
         <h3>Teaching</h3>
         <ul class="list">
-          <li><b>Fall 2025</b> — Teaching Assistant, CS 107: Intro to Computing and Programming (UIC)</li>
-          <li><b>Spring 2023</b> — Student Tutor, Calculus I & III and Python programming</li>
+          <li><b>Spring 2027</b> — Teaching Assistant, UIC (course to be assigned)</li>
+          <li><b>Spring 2025</b> — Teaching Assistant, CS 107: Intro to Computing and Programming (UIC)</li>
+          <li><b>Spring 2023</b> — Student Tutor, Calculus I &amp; III and Python programming</li>
         </ul>
       </section>
       <section id="service">
-        <h3>Service & Activities</h3>
+        <h3>Service &amp; Activities</h3>
         <ul class="list">
-          <li><b>Presenter</b> — Argonne CELS Division poster presentation, Argonne Learning on the Lawn, Sandia XR Conference, KEAN Research Days, CAAV, eScience, GCASR</li>
-          <li><b>Member</b> — IEEE, IEEE Computer Society, IEEE Women in Engineering, IEEE VGTC, National Society of Collegiate Scholars</li>
+          <li><b>Judge</b> — ACM CHI 2027 Digital Experience Competition</li>
+          <li><b>Outreach</b> — Argonne Family Preview Day and Open House 2026 (OVA "Explore a Galaxy Cluster" exhibit and visualization pipelines demo)</li>
+          <li><b>Presenter</b> — IEEE CLUSTER, SC26, Argonne CELS Division poster presentation, Argonne Learning on the Lawn, GCASR, eScience, Sandia XR Conference, KEAN Research Days, CAAV</li>
+          <li><b>Member</b> — IEEE, IEEE Computer Society, IEEE Women in Engineering, IEEE VGTC, ACM, ACM-W, National Society of Collegiate Scholars</li>
           <li><b>Scholarships</b> — Kean STEM Scholarship, Bodzioch Scholarship for Advancement of Science</li>
           <li><b>Programs</b> — Sustainable Research Pathways participant</li>
-          <li><b>Volunteer</b> — Kean Cougar Volunteer, Argonne coding camp, Tutoring Chicago</li>
-          <li><b>Press</b> —  Featured in ALCF News (2023, 2024) and HPCwire for research in scientific visualization and HPC (2023,2024)</li>
+          <li><b>Volunteer</b> — Women in HPC at SC26, Kean Cougar Volunteer, Argonne coding camp</li>
+          <li><b>Press</b> — Featured in ALCF News (2023, 2024) and HPCwire for research in scientific visualization and HPC (2023, 2024)</li>
           <li><b>Recognition</b> — Core Values Shout-Out, Argonne National Laboratory</li>
-        
         </ul>
       </section>
     </div>
@@ -458,6 +619,3 @@
   <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
-
-
-
