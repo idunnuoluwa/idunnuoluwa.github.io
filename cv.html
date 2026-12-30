@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Idunnuoluwa A. Adeniji — CV</title>
+  <meta name="description" content="Curriculum vitae of Idunnuoluwa A. Adeniji." />
+  <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("theme-choice");if(t==="auto")document.documentElement.removeAttribute("data-theme");else if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+  <!--
+    HOW TO UPDATE THIS CV
+    - Edit the text below directly; the PDF is generated from this page, so there is no file to re-upload.
+    - Change the "Last updated" date in the toolbar (search for: cv-updated).
+    - New job or role: copy one <article class="entry"> ... </article> block and edit it.
+    - New publication: copy one <li> inside <ol class="pubs"> (numbers update automatically).
+  -->
+  <style>
+    :root{
+      --bg:#0b1020; --text:#eef3fb; --muted:#b2c2d6; --card:#11172b;
+      --accent:#66d9e8; --accent2:#b794f6; --on-accent:#07111d; --link:#7ae2f0; --border:#273252;
+    }
+    @media (prefers-color-scheme: light){
+      :root:not([data-theme]){
+        --bg:#f4f7fb; --text:#0f172a; --muted:#475569; --card:#ffffff;
+        --accent:#0e7490; --accent2:#5b21b6; --on-accent:#ffffff; --link:#0f5f78; --border:#cbd5e1;
+      }
+    }
+    :root[data-theme="light"]{
+      --bg:#f4f7fb; --text:#0f172a; --muted:#475569; --card:#ffffff;
+      --accent:#0e7490; --accent2:#5b21b6; --on-accent:#ffffff; --link:#0f5f78; --border:#cbd5e1;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    a{color:var(--link);text-decoration:none;text-underline-offset:3px}
+    a:hover{text-decoration:underline}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+    .toolbar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+      max-width:860px;margin:0 auto;padding:14px 24px;background:var(--bg);border-bottom:1px solid var(--border)}
+    .toolbar .left{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .toolbar .updated{color:var(--muted);font-size:13px}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;min-height:36px;border-radius:10px;border:1px solid var(--border);
+      background:var(--card);color:var(--text);font:600 14px/1.2 system-ui,sans-serif;cursor:pointer;text-decoration:none}
+    .btn:hover{border-color:var(--accent);text-decoration:none}
+    .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+
+    .cv{max-width:860px;margin:22px auto 48px;padding:36px 44px;background:var(--card);border:1px solid var(--border);border-radius:16px}
+    .cv-head h1{margin:0;font-size:28px;letter-spacing:.2px}
+    .cv-head .contact{margin-top:6px;color:var(--muted);display:flex;gap:6px 14px;flex-wrap:wrap}
+    .cv h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:26px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+    .cv p{margin:0}
+    .skills{display:grid;gap:4px}
+    .skills b{font-weight:600}
+    .entry{margin:0 0 14px}
+    .entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;break-after:avoid}
+    .entry-head .role{font-weight:600}
+    .entry-head .dates{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .entry .org{color:var(--muted);font-weight:400}
+    .entry .sub{color:var(--muted)}
+    .entry ul{margin:6px 0 0;padding-left:20px}
+    .entry li{margin:3px 0;break-inside:avoid}
+    .entry li ul{margin-top:3px}
+    .tag{font-size:12px;font-weight:600;color:var(--accent2);margin-left:6px;white-space:nowrap}
+    .pubs{margin:0;padding-left:26px}
+    .pubs li{margin:0 0 8px;padding-left:4px;break-inside:avoid}
+    .pubs li::marker{color:var(--muted);font-weight:600}
+    .pubs .t{font-style:italic}
+    .pubs .me{font-weight:600}
+    .activities{display:grid;gap:5px}
+    .activities b{font-weight:600}
+
+    /* Embedded preview on the main site: no toolbar, no outer card */
+    .embed .toolbar{display:none}
+    .embed .cv{margin:0;border:0;border-radius:0;max-width:none}
+
+    @media (max-width:640px){
+      .cv{padding:24px 20px;margin:12px;border-radius:12px}
+      .toolbar{padding:12px 14px}
+    }
+
+    /* ---- PDF / print: clean black-on-white document ---- */
+    @page{size:letter;margin:0.5in 0.55in}
+    @media print{
+      :root,:root[data-theme]{--bg:#fff;--text:#111;--muted:#444;--card:#fff;--accent:#0b4f63;--accent2:#4c1d95;--link:#0b4f63;--border:#c8c8c8}
+      html,body{font-size:10pt;line-height:1.3;background:#fff}
+      .toolbar{display:none}
+      .cv{max-width:none;margin:0;padding:0;border:0;border-radius:0}
+      .cv-head h1{font-size:20pt}
+      .cv h2{font-size:9.5pt;margin:11px 0 5px;padding-bottom:2px}
+      .entry{margin-bottom:7px}
+      .entry ul{margin-top:2px;padding-left:17px}
+      .entry li{margin:0}
+      .pubs li{margin-bottom:3px}
+      .skills,.activities{gap:2px}
+      .tag{font-size:8.5pt}
+      a{text-decoration:none}
+      h2{break-after:avoid}
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="left">
+      <a class="btn" href="index.html">← Back to site</a>
+      <span class="updated">Last updated: <span id="cv-updated">December 2026</span></span>
+    </div>
+    <button type="button" class="btn primary" id="download-pdf">Download PDF</button>
+  </div>
+
+  <main class="cv">
+    <header class="cv-head">
+      <h1>Idunnuoluwa A. Adeniji</h1>
+      <div class="contact">
+        <span>Chicago, IL</span>
+        <a href="mailto:iaden@uic.edu">iaden@uic.edu</a>
+        <a href="http://www.linkedin.com/in/idunnuoluwa">linkedin.com/in/idunnuoluwa</a>
+        <a href="https://idunnuoluwa.github.io/">idunnuoluwa.github.io</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>CS Ph.D. student at the University of Illinois Chicago and the Electronic Visualization Laboratory, conducting research with the Argonne Leadership Computing Facility (ALCF). Research investigates how large-scale scientific data and computational processes can remain interpretable as they move from HPC systems to browsers and immersive displays, spanning GPU-accelerated scientific visualization, human–computer interaction, and XR. Designed and built OVA (OpenCosmo Visualization Application), the OpenCosmo portal's in-browser particle viewer, whose WebGPU backend sustains 120 FPS through 82.6M particles.</p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <p><b>Languages &amp; Tools:</b> Python, Java, C++, C#, R, JavaScript, HTML, Unity, Babylon.js, ParaView, Maya, Adobe Photoshop</p>
+        <p><b>Web &amp; GPU Technologies:</b> WebGPU, WebGL, WGSL, WebAssembly, WebXR, Apache Parquet, Apache Arrow</p>
+        <p><b>Specializations:</b> Scientific visualization, VR/AR/MR, 3D rendering, High-Performance Computing, GPU compute shaders, Human-Computer Interaction, Data analysis</p>
+        <p><b>Core Strengths:</b> Critical thinking, Problem solving, Creativity, Team collaboration, Communication, Time management, Project management</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Research Assistant<span class="org"> — Electronic Visualization Laboratory, University of Illinois Chicago</span></span>
+          <span class="dates">2026 – Present</span>
+        </div>
+        <ul>
+          <li>Reliability of AI-agent evaluation under tool faults (<a href="https://arxiv.org/abs/2610.30491">preprint</a>) <span class="tag">In progress</span>
+            <ul>
+              <li>Built a fault-injection harness for ReAct-style LLM agents with a fault-injected calculator tool, batch runners, and trace capture.</li>
+              <li>Showed that models scoring ~100% on clean runs diverge sharply under faults: some detect and recover (sometimes by silently overriding tool output), others accept faulty results undetected.</li>
+              <li>Designed a four-question labeling scheme (recovered, verified, fault-relevant, correct) with automatic labels and human override in a web trace viewer; identified measurement-validity threats such as parser mislabeling, step-limit penalties, and detector blind spots.</li>
+            </ul>
+          </li>
+          <li>OCT-to-AR visualization (collaborative project with UIC Department of Biomedical Engineering) <span class="tag">In progress</span>
+            <ul>
+              <li>Built a pipeline from VivoSight OCT scans (TIFF) to desktop and WebXR viewers on Quest 3.</li>
+              <li>Designed skin registration from hand-drawn ink dots validated in simulation.</li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Research Aide<span class="org"> — ALCF Visualization Team, Argonne National Laboratory &amp; Electronic Visualization Laboratory</span></span>
+          <span class="dates">2025 – 2026</span>
+        </div>
+        <ul>
+          <li>Migrated OVA's rendering pipeline from WebGL2 to WebGPU, sustaining 120 FPS through 82.6M cosmological particles at roughly half the heap usage of the WebGL implementation.</li>
+          <li>Implemented GPU compute shaders (WGSL) for per-particle color mapping, LOD decimation, and GPU histogram generation.</li>
+          <li>Leads architectural decisions and maintenance of the dual-canvas WebGPU/Babylon.js rendering pipeline.</li>
+          <li>Conducts performance-focused research on WebGPU-based rendering, interface redesign, and browser-side HPC visualization.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Research Aide<span class="org"> — ALCF Visualization Team, Argonne National Laboratory &amp; Electronic Visualization Laboratory</span></span>
+          <span class="dates">2025</span>
+        </div>
+        <ul>
+          <li>Designed and developed OVA, a fully client-side, zero-processing, GPU-accelerated 3D browser-based viewer, achieving 4.3× less heap and 52.9M particle capacity.</li>
+          <li>Collaborated with the cosmology team to integrate domain-specific visualization features.</li>
+          <li>Presented results at the CELS Division poster session and the eScience conference.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Research Aide<span class="org"> — ALCF Visualization Team, Argonne National Laboratory</span></span>
+          <span class="dates">2023 – 2024</span>
+        </div>
+        <ul>
+          <li>Created VR interactions for halo datasets and built immersive virtual environments for efficient data analysis.</li>
+          <li>Applied ParaView and Unity for visualization of high-performance cosmology simulations.</li>
+          <li>Presented research at the Sandia XR Conference and CELS Division poster session.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Teaching Assistant<span class="org"> — University of Illinois Chicago</span></span>
+          <span class="dates">2025</span>
+        </div>
+        <ul>
+          <li>Led two lab sections for CS 107 (Intro to Computing and Programming).</li>
+          <li>Guided students in debugging, problem-solving, and project development.</li>
+          <li>Held office hours, graded assignments, and proctored exams.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Student Assistant<span class="org"> — Visualization and Immersive Studio for Education and Research (VISER), Kean University</span></span>
+          <span class="dates">2022 – 2024</span>
+        </div>
+        <ul>
+          <li>Designed and managed visualization projects using Zignage and Adobe Photoshop.</li>
+          <li>Supported troubleshooting and daily operations of the VISER lab.</li>
+          <li>Assisted in public demonstrations and outreach activities.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">University of Illinois Chicago</span>
+          <span class="dates">2025 – Present</span>
+        </div>
+        <div class="sub">Ph.D. in Computer Science</div>
+      </article>
+      <article class="entry">
+        <div class="entry-head">
+          <span class="role">Kean University</span>
+          <span class="dates">2021 – 2024</span>
+        </div>
+        <div class="sub">B.Sc. in Computational Science and Engineering · Summa Cum Laude · Honors Distinction in Research<br>Dean's List (SP 2022 – FA 2024)</div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <ol class="pubs">
+        <li><span class="me">Adeniji, I.A.</span>, Insley, J., Papka, M.E. <span class="t">"OpenCosmo Visualization Application: Migrating a Client-Side Cosmological Particle Viewer from WebGL to WebGPU."</span> IEEE CLUSTER 2026.</li>
+        <li><span class="me">Adeniji, I.A.</span>, Insley, J., Han, M., et al. <span class="t">"Interactive Exploration of HACC Cosmology Data using WebXR."</span> IEEE eScience 2025. (<a href="https://ieeexplore.ieee.org/document/10767656">Paper</a>)</li>
+        <li><span class="me">Adeniji, I.A.</span>, Insley, J., Joiner, D., et al. <span class="t">"Exploring Large-Scale Scientific Data in Virtual Reality."</span> IEEE LDAV 2024. (<a href="https://www.computer.org/csdl/proceedings-article/ldav/2024/169200a075/22gEhU9bfyg">Paper</a>)</li>
+        <li><span class="me">Adeniji, I.A.</span>, et al. <span class="t">"Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience."</span> Journal of Computational Science Education, 2024. (<a href="https://jocse.org/articles/15/1/7/">Paper</a>)</li>
+        <li><span class="me">Adeniji, I.A.</span>, Insley, J., Papka, M.E. <span class="t">"A Client-Side Architecture for Scalable Ingestion and Interactive Visualization of Cosmological Particle Data."</span> GCASR 2026. (<a href="https://gcasr.org/2026/posters">Poster</a>)</li>
+        <li>Wells, P.R., et al. (incl. <span class="me">Adeniji, I.A.</span>). <span class="t">"OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations."</span> arXiv:2607.16059, 2026. (<a href="https://arxiv.org/abs/2607.16059v1">Paper</a>)</li>
+        <li><span class="me">Adeniji, I.A.</span>, Insley, J., Papka, M.E. <span class="t">"OpenCosmo Visualization: In-Browser Exploration of Cosmological Particle Data."</span> SC 2026. (<a href="https://sc26.conference-program.com/presentation/?id=int_post103&amp;sess=sess313">Poster</a>)</li>
+        <li><span class="me">Adeniji, I.A.</span>, Shilpika, Papka, M.E. <span class="t">"What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation."</span> Preprint, arXiv:2610.30491, 2026. (<a href="https://arxiv.org/abs/2610.30491">Preprint</a>)</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Leadership &amp; Activities</h2>
+      <div class="activities">
+        <p><b>Membership:</b> IEEE, IEEE Computer Society, IEEE Women in Engineering, IEEE VGTC, National Society of Collegiate Scholars</p>
+        <p><b>Presenter:</b> IEEE eScience 2025, GCASR 2026, Sandia XR Conference, Argonne CELS Division Poster Session, Argonne Learning on the Lawn, CAAV, KEAN Research Days</p>
+        <p><b>Recognition:</b> Argonne National Laboratory Core Values Shout-Out (awarded by Joseph Insley and Victor Mateevitsi, 2026)</p>
+        <p><b>Scholarships:</b> Kean STEM Scholarship, Bodzioch Advancement of Science Scholarship</p>
+        <p><b>Programs:</b> Sustainable Research Pathways participant</p>
+        <p><b>Outreach:</b> Argonne Family Preview Day &amp; Open House volunteer, Argonne coding camp volunteer, Tutoring Chicago math tutor, Kean Cougar Volunteer</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const pdfName = "Idunnuoluwa_Adeniji_CV";
+    const pageTitle = document.title;
+    window.addEventListener("beforeprint", () => { document.title = pdfName; });
+    window.addEventListener("afterprint", () => { document.title = pageTitle; });
+    document.getElementById("download-pdf").addEventListener("click", () => window.print());
+    // cv.html?embed=1 is the preview inside the main site: hide the toolbar, open links in a new tab
+    if (new URLSearchParams(location.search).get("embed") === "1") {
+      document.documentElement.classList.add("embed");
+      document.querySelectorAll(".cv a[href]").forEach(a => { a.target = "_blank"; a.rel = "noopener noreferrer"; });
+    }
+    // Links like cv.html?print=1 (used by the main site's Download PDF button) open the dialog right away
+    if (new URLSearchParams(location.search).get("print") === "1") {
+      window.addEventListener("load", () => setTimeout(() => window.print(), 300));
+    }
+  </script>
+</body>
+</html>
