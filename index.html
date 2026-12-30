@@ -1,291 +1,291 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Idunnuoluwa A. Adeniji — CS PhD Student, Creative Technologist &amp; Visualization Researcher</title>
+  <title>Idunnuoluwa A. Adeniji — CS Ph.D. Student | HPC &amp; Large-Scale Scientific Visualization</title>
   <meta name="description" content="Personal academic website of Idunnuoluwa A. Adeniji." />
   <meta name="color-scheme" content="light dark">
+  <script>try{var t=localStorage.getItem("theme-choice");if(t==="auto")document.documentElement.removeAttribute("data-theme");else if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
   <style>
-    :root{ 
-      --bg:#0b1020; 
-      --text:#e9eef7; 
-      --muted:#9fb0c6; 
-      --card:#11172b; 
-      --accent:#66d9e8; 
-      --accent2:#a78bfa; 
-      --border:#1f2740; 
-      --shadow:0 10px 30px rgba(0,0,0,.35); 
-      --radius:18px; 
-      --maxw:1080px; 
+    :root{
+      --bg:#0b1020;
+      --text:#eef3fb;
+      --muted:#b2c2d6;
+      --card:#11172b;
+      --surface-subtle:rgba(255,255,255,.035);
+      --accent:#66d9e8;
+      --accent2:#b794f6;
+      --on-accent:#07111d;
+      --link:#7ae2f0;
+      --border:#273252;
+      --focus:#7ae2f0;
+      --canvas-dot:#66d9e8;
+      --canvas-alpha:.42;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --maxw:1080px;
     }
-    @media (prefers-color-scheme: light){ :root{ 
-      --bg:#f7f9fc; 
-      --text:#0b1020;
-      --muted:#5a6577; 
-      --card:#ffffff; 
-      --border:#e6ebf3; 
-      --shadow:0 10px 25px rgba(10,25,60,.08);
-    } 
-  }
-    *{box-sizing:border-box} 
-    html,body{margin:0;
+    @media (prefers-color-scheme: light){
+      :root:not([data-theme]){
+        --bg:#f4f7fb;
+        --text:#0f172a;
+        --muted:#475569;
+        --card:#ffffff;
+        --surface-subtle:#f8fafc;
+        --accent:#0e7490;
+        --accent2:#5b21b6;
+        --on-accent:#ffffff;
+        --link:#0f5f78;
+        --border:#cbd5e1;
+        --focus:#0e7490;
+        --canvas-dot:#0e7490;
+        --canvas-alpha:.22;
+        --shadow:0 10px 25px rgba(15,23,42,.08);
+      }
+    }
+    :root[data-theme="light"]{
+      --bg:#f4f7fb;
+      --text:#0f172a;
+      --muted:#475569;
+      --card:#ffffff;
+      --surface-subtle:#f8fafc;
+      --accent:#0e7490;
+      --accent2:#5b21b6;
+      --on-accent:#ffffff;
+      --link:#0f5f78;
+      --border:#cbd5e1;
+      --focus:#0e7490;
+      --canvas-dot:#0e7490;
+      --canvas-alpha:.22;
+      --shadow:0 10px 25px rgba(15,23,42,.08);
+    }
+    :root[data-theme="dark"]{
+      --bg:#0b1020;
+      --text:#eef3fb;
+      --muted:#b2c2d6;
+      --card:#11172b;
+      --surface-subtle:rgba(255,255,255,.035);
+      --accent:#66d9e8;
+      --accent2:#b794f6;
+      --on-accent:#07111d;
+      --link:#7ae2f0;
+      --border:#273252;
+      --focus:#7ae2f0;
+      --canvas-dot:#66d9e8;
+      --canvas-alpha:.42;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0;
       padding:0;
       background:var(--bg);
       color:var(--text);
-      font:16px/1.6 system-ui,
-      -apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif
+      font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;
+      scroll-behavior:smooth;
     }
-    a{color:var(--accent);
-      text-decoration:none} 
-      a:hover{text-decoration:underline}
+    a{color:var(--link);text-decoration:none;text-underline-offset:3px}
+    a:hover{text-decoration:underline}
+    :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 
-    .wrap{
-      width:100%;
-      max-width:var(--maxw);
-      margin-inline:auto;
-      padding:28px
-    }
-    header{
-      display:flex;
-      gap:24px;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      padding-block:18px 6px
-    }
-    .brand{
-      display:flex;
-      gap:14px;
-      align-items:center
-    }
-    .avatar{
-      width:64px;
-      height:64px;
-      border-radius:50%;
-      object-fit:cover;
-      border:2px solid var(--border);
-      box-shadow:var(--shadow);
-      display:block;
-    }
+    .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding:28px}
+    header{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:18px 6px}
+    .brand{display:flex;gap:14px;align-items:center;max-width:720px}
+    .avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--border);box-shadow:var(--shadow);display:block;flex-shrink:0}
+    .name h1{font-size:28px;margin:0;letter-spacing:.2px}
+    .name .tagline{margin:4px 0 0;color:var(--muted);font-size:15px}
 
-    .name h1{
-      font-size:28px;
-      margin:0;
-      letter-spacing:.2px
+    .header-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    nav{display:flex;gap:8px;flex-wrap:wrap}
+    nav a{padding:8px 13px;border:1px solid var(--border);border-radius:999px;background:var(--card);font-size:14px;font-weight:500}
+    nav a:hover{border-color:var(--accent);text-decoration:none}
+
+    .theme-switch{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--card);gap:2px}
+    .theme-switch button{
+      border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:999px;
+      font:600 12px/1 system-ui,sans-serif;cursor:pointer;
     }
-    .name .tagline{
-      margin:2px 0 0;
-      color:var(--muted)
-    }
-    nav{
-      display:flex;
-      gap:16px;
-      flex-wrap:wrap
-    }
-    nav a{
-      padding:10px 14px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      background:transparent
-    }
-    nav a:hover{
-      background:var(--card)
-    }
+    .theme-switch button:hover{color:var(--text)}
+    .motion-toggle{border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--muted);padding:7px 12px;font:600 12px/1 system-ui,sans-serif;cursor:pointer;min-height:30px}
+    .motion-toggle:hover{color:var(--text);border-color:var(--accent)}
+    .motion-toggle[aria-pressed="true"]{color:var(--text);border-color:var(--accent)}
+    .theme-switch button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
     .hero{
-      margin:18px 0 28px;
-      padding:26px;
+      position:relative;overflow:hidden;margin:18px 0 28px;padding:26px;
       border:1px solid var(--border);
-      background:linear-gradient(180deg,rgba(102,217,232,.08),transparent);
-      border-radius:var(--radius)
-    }
-    .hero h2{
-      margin:0 0 8px;
-      font-size:26px
-    }
-    .chips{
-      display:flex;
-      gap:10px;
-      flex-wrap:wrap;
-      margin-top:12px
-    }
-    .chip{
-      padding:8px 12px;
-      border:1px solid var(--border);
-      border-radius:999px;
-      color:var(--muted);
-      background:rgba(255,255,255,.02)
-    }
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(12,1fr);
-      gap:18px
-    }
-    .col-7{
-      grid-column:span 7}.col-5{grid-column:span 5}
-      @media (max-width:960px){.col-7,.col-5,.col-6{grid-column:1/-1}
-    }
-    section{
-      border:1px solid var(--border);
-      border-radius:var(--radius);
       background:var(--card);
-      padding:22px
+      box-shadow:var(--shadow);
+      border-radius:var(--radius);
     }
-    section h3{margin:0 0 10px}
-    .card{
-      border:1px solid var(--border);
-      border-radius:14px;
-      padding:16px;
-      margin:10px 0;
-      background:rgba(255,255,255,.02)
-    }
-    .card h4{
-      margin:0 0 6px
-    }
-    .meta{
-      color:var(--muted);
-      font-size:14px
-    }
-    .list{
-      list-style:none;
-      margin:0;
-      padding:0
-    }.list li{
-      padding:8px 0;
-      border-bottom:1px dashed var(--border)
-    }.list li:last-child{
-      border-bottom:none
-    }
-    .cta{
-      display:flex;
-      gap:12px;
-      flex-wrap:wrap;
-      margin-top:14px
-    }
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      padding:10px 14px;
-      border-radius:12px;
-      border:1px solid var(--border);
-      background:transparent
-    }
-    .btn.primary{
-      background:linear-gradient(135deg,var(--accent),var(--accent2));
-      color:#0b1020;border:none
-    }
-    .btn:hover{
-      filter:brightness(1.05)
-    }
-    footer{
-      padding:40px 0 10px;
-      color:var(--muted);
-      text-align:center
-    }
-    .socials{
-      display:flex;
-      gap:12px;
-      justify-content:center;
-      margin:12px 0 0;
-      flex-wrap:wrap
-    }
-    .news-item time{
-      font-variant-numeric:tabular-nums;
-      color:var(--muted);
-      margin-right:10px
-    }
-    .pub .title{
-      font-weight:600
-    }
-    .pub .authors{
-      color:var(--muted)
-    }
+    #hero-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+    .hero > :not(#hero-canvas){position:relative;z-index:1}
+    .hero h2{margin:0 0 8px;font-size:26px;line-height:1.25}
+    .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .chip{padding:7px 12px;border:1px solid var(--border);border-radius:999px;color:var(--text);background:var(--surface-subtle);font-size:14px}
 
-    .pub .links a{
-      margin-right:10px
+    section{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);padding:22px;margin-top:18px;box-shadow:var(--shadow)}
+    section h3{margin:0 0 10px}
+    .section-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+    .section-head h3{margin:0}
+
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .filter-btn{
+      border:1px solid var(--border);background:var(--surface-subtle);color:var(--text);
+      padding:6px 12px;border-radius:999px;font-size:13px;font-weight:500;cursor:pointer;
     }
-    .two-col{
-      display:flex;gap:18px;
-      flex-wrap:wrap
-    }
-    .two-col section{
-      flex:1;
-      min-width:260px
-    }
-    .project-card img{
-      width:100%;
-      border-radius:12px;
-      margin-bottom:10px;
-      border:1px solid var(--border);
-    }
-    .skills{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-      gap:14px
-    }
+    .filter-btn:hover{border-color:var(--accent)}
+    .filter-btn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
+
+    .card{border:1px solid var(--border);border-radius:14px;padding:16px;margin:10px 0;background:var(--surface-subtle)}
+    .card h4{margin:0 0 6px}
+    .meta{color:var(--muted);font-size:14px}
+    .list{list-style:none;margin:0;padding:0}
+    .list li{padding:8px 0;border-bottom:1px dashed var(--border)}
+    .list li:last-child{border-bottom:none}
+    .list li.is-hidden,.card.is-hidden{display:none}
+
+    .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font:500 15px/1.2 system-ui,sans-serif}
+    .btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
+    .btn.sm{padding:6px 11px;font-size:13px;border-radius:9px}
+    .btn:hover{border-color:var(--accent);text-decoration:none}
+
+    .pub-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+    .pub .title{font-weight:600}
+    .pub .authors{color:var(--muted);margin-top:4px}
+    .pub .links{margin-top:10px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    .pub-tags{display:flex;gap:6px;flex-wrap:wrap}
+    .pub-tag{font-size:12px;font-weight:500;padding:3px 9px;border-radius:999px;border:1px solid var(--border);color:var(--muted);background:var(--card)}
+
+    .bench-toggle{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:2px;margin:10px 0 6px;background:var(--card)}
+    .bench-toggle button{border:0;background:transparent;color:var(--muted);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer}
+    .bench-toggle button:hover{color:var(--text)}
+    .bench-toggle button[aria-pressed="true"]{background:var(--accent2);color:#ffffff}
+
+    .news-item time{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600;margin-right:10px}
+    .two-col{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+    .two-col section{flex:1;min-width:260px;margin-top:0}
+    .project-card img{width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--border)}
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
     .skills .card{margin:0}
     .skills .card h4{margin:0 0 10px}
     .skills .chips{margin-top:0}
-    .gallery{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:8px;
-      margin-bottom:10px
-    }
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
     .gallery a:first-child{grid-column:1/-1}
-    .gallery img{
-      width:100%;
-      height:100%;
-      aspect-ratio:4/3;
-      object-fit:cover;
-      border-radius:10px;
-      border:1px solid var(--border);
-      display:block;
-      margin:0
-    }
+    .gallery img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--border);display:block;margin:0;cursor:zoom-in}
     .gallery a:first-child img{aspect-ratio:16/9}
     @media (max-width:600px){.gallery{grid-template-columns:repeat(2,1fr)}}
     .gallery.pair{grid-template-columns:repeat(2,1fr)}
     .gallery.pair a:first-child{grid-column:auto}
     .gallery.pair a:first-child img{aspect-ratio:4/3}
-    .note{
-      color:var(--muted);
-      font-size:14px;
-      font-style:italic;
-      margin-top:6px
-    }
+    .note{color:var(--muted);font-size:14px;font-style:italic;margin-top:6px}
 
+    footer{padding:40px 0 10px;color:var(--muted);text-align:center}
+    .socials{display:flex;gap:12px;justify-content:center;margin:12px 0 0;flex-wrap:wrap}
+
+    .lightbox{
+      position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+      background:rgba(5,8,18,.9);padding:24px;
+    }
+    .lightbox.open{display:flex}
+    .lightbox-panel{max-width:min(960px,94vw);width:100%;display:grid;gap:12px}
+    .lightbox-panel img{width:100%;max-height:76vh;object-fit:contain;border-radius:12px;background:#070b16}
+    .lightbox-bar{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#eef3fb;font-size:14px}
+    .lightbox-actions{display:flex;gap:8px}
+    .lightbox-actions button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+
+    .toast{
+      position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);
+      z-index:120;padding:9px 14px;border-radius:999px;background:var(--text);color:var(--bg);
+      font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    /* ---- Cosmic-web margins + redshift rail (wide screens only) ---- */
+    .wrap{position:relative;z-index:1}
+    #web-canvas{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;display:none}
+    .z-rail{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:5;display:none}
+    @media (min-width:1400px){
+      #web-canvas{display:block}
+      .z-rail{display:block}
+    }
+    .z-rail-title{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 2px 2px}
+    .z-rail-sub{font-size:11px;color:var(--muted);margin:0 0 10px 2px}
+    .z-track{position:relative}
+    .z-rail ol{list-style:none;margin:0;padding:0}
+    .z-track::before,.z-rail-fill{content:"";position:absolute;left:6px;top:14px;width:2px;border-radius:2px}
+    .z-track::before{bottom:14px;background:var(--border)}
+    .z-rail-fill{height:0;background:linear-gradient(var(--accent2),var(--accent));max-height:calc(100% - 14px)}
+    .z-rail li{position:relative;margin:0 0 6px}
+    .z-rail li:last-child{margin-bottom:0}
+    .z-rail a{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:400;text-decoration:none;padding:4px 8px 4px 0;min-height:28px;border:0;border-radius:0;background:transparent}
+    .z-rail a:hover{border-color:transparent;text-decoration:none}
+    .z-rail a::before{content:"";width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid var(--border);background:var(--bg);position:relative;z-index:1;transition:transform .15s,background .15s,border-color .15s}
+    .z-rail .z{font-variant-numeric:tabular-nums;font-size:11px;min-width:46px;opacity:.85}
+    .z-rail .lbl{background:var(--bg);padding:0 4px;border-radius:6px}
+    .z-rail a:hover{color:var(--text)}
+    .z-rail a:hover::before{border-color:var(--accent)}
+    .z-rail a.passed::before{background:var(--accent);border-color:var(--accent)}
+    .z-rail a[aria-current="true"]{color:var(--text);font-weight:600}
+    .z-rail a[aria-current="true"]::before{background:var(--accent2);border-color:var(--accent2);transform:scale(1.3)}
+    .z-rail-foot{font-size:11px;color:var(--muted);margin:12px 0 0 2px}
+    @media (prefers-reduced-motion: reduce){html,body{scroll-behavior:auto}}
+    @media print{#web-canvas,.z-rail{display:none!important}}
+    /* ---- Brushing & linking across publications, projects, news ---- */
+    .pub,.project-card,.news-item{transition:opacity .18s,box-shadow .18s,border-color .18s,background-color .18s}
+    body.linking .pub:not(.linked),body.linking .project-card:not(.linked),body.linking .news-item:not(.linked){opacity:.42}
+    .pub.linked,.project-card.linked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+    .pub.link-src,.project-card.link-src{border-color:var(--accent2);box-shadow:0 0 0 2px var(--accent2)}
+    .news-item.linked{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px}
+    .link-hint{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--muted)}
+    .link-hint::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent2);opacity:.8;flex-shrink:0}
+    @media (prefers-reduced-motion: reduce){.pub,.project-card,.news-item{transition:none}}
+    /* ---- Project links as labeled pill buttons ---- */
+    .project-card .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .project-card .links a{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:32px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-size:13px;font-weight:500;text-decoration:none}
+    .project-card .links a::after{content:"↗";font-size:12px;color:var(--muted)}
+    .project-card .links a:hover{border-color:var(--accent);color:var(--link)}
+    .project-card .links a.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:600}
+    .project-card .links a.primary::after{color:inherit}
+    .project-card .links a.primary:hover{filter:brightness(1.08);color:var(--on-accent)}
   </style>
 </head>
 <body>
+  <canvas id="web-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <header>
       <div class="brand">
-      <img 
-        src="assets/images/Headshot.jpg" 
-        alt="Portrait of Idunnuoluwa Adeniji" 
-        class="avatar"
-      />
-
+        <img src="assets/images/Headshot.jpg" alt="Portrait of Idunnuoluwa Adeniji" class="avatar" />
         <div class="name">
           <h1>Idunnuoluwa A. Adeniji</h1>
-          <div class="tagline">CS PhD Student @ UIC, Creative Technologist &amp; Visualization Researcher @ EVL, Visualization Research Aide @ Argonne National Laboratory</div>
+          <div class="tagline">CS Ph.D. Student @ UIC | HPC &amp; Large-Scale Scientific Visualization Researcher @ EVL | Summer Research Aide @ Argonne National Laboratory</div>
         </div>
       </div>
-      <nav>
-        <a href="#about">About</a>
-        <a href="#publications">Publications</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#teaching">Teaching</a>
-        <a href="#service">Service</a>
-        <a href="#contact">Contact</a>
-        <a href="#news">News</a>
-      </nav>
+
+      <div class="header-controls">
+        <nav aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#publications">Publications</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#teaching">Teaching</a>
+          <a href="#service">Service</a>
+          <a href="#contact">Contact</a>
+          <a href="#news">News</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-theme-choice="auto" aria-pressed="false" title="Match your device setting">System</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        </div>
+        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Pause motion</button>
+      </div>
     </header>
 
     <div class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <h2>Exploring new ways to make complex scientific data more interpretable through interactive visualization.</h2>
       <p class="meta">University of Illinois Chicago • Chicago, IL</p>
       <div class="chips">
@@ -296,295 +296,283 @@
         <span class="chip">Scientific Computing</span>
       </div>
       <div class="cta">
-        <a class="btn primary" href="Idunnuoluwa_Adeniji_Resume_2026.pdf" target="_blank">Download CV</a>
+        <a class="btn primary" href="Idunnuoluwa_Adeniji_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
         <a class="btn" href="mailto:iaden@uic.edu">Email</a>
-        <a class="btn" href="https://scholar.google.com/citations?hl=en&user=Ce83zngAAAAJ" target="_blank">Google Scholar</a>
-        <a class="btn" href="https://www.researchgate.net/profile/Idunnuoluwa-Adeniji" target="_blank">ResearchGate</a>
-        <a class="btn" href="https://github.com/idunnuoluwa" target="_blank">GitHub</a>
-        <a class="btn" href="http://www.linkedin.com/in/idunnuoluwa" target="_blank">LinkedIn</a>
+        <a class="btn" href="https://scholar.google.com/citations?hl=en&user=Ce83zngAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a class="btn" href="https://www.researchgate.net/profile/Idunnuoluwa-Adeniji" target="_blank" rel="noopener noreferrer">ResearchGate</a>
+        <a class="btn" href="https://github.com/idunnuoluwa" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="btn" href="http://www.linkedin.com/in/idunnuoluwa" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
 
-    <section id="about" style="margin-top:18px">
-        <h3>About</h3>
-        <p>I'm a Ph.D. student in Computer Science at the University of Illinois Chicago and a member of the Electronic Visualization Laboratory (EVL), and I conduct research with the Argonne Leadership Computing Facility (ALCF) at Argonne National Laboratory. My research sits at the intersection of scientific visualization, high-performance computing, human–computer interaction, and immersive technologies. I ask how large-scale scientific data and computational processes can be made interpretable through interactive, accessible tools.</p>
+    <section id="about">
+      <h3>About</h3>
+      <p>I'm a Ph.D. student in Computer Science at the University of Illinois Chicago and a member of the Electronic Visualization Laboratory (EVL), and I work as a research aide at the Argonne Leadership Computing Facility (ALCF) at Argonne National Laboratory. My research sits at the intersection of scientific visualization, high-performance computing, human–computer interaction, and immersive technologies. I ask how large-scale scientific data and computational processes can be made interpretable through interactive, accessible tools.</p>
 
-        <p>My work draws on browser-based GPU rendering (WebGPU, WebGL2, WebXR), immersive platforms (Unity, Unreal Engine, Meta Quest, CAVE2), and data pipelines for HPC-scale datasets. Past and current projects include browser-based and immersive exploration of cosmological simulation data, auditing how LLM agents behave in scientific workflows, mixed-reality visualization of volumetric medical imaging, and tracked physical props in CAVE2. I hold a B.Sc. in Computational Science and Engineering from Kean University, where I graduated summa cum laude with Honors Distinction in Research.</p>
+      <p>My work draws on browser-based GPU rendering (WebGPU, WebGL2, WebXR), immersive platforms (Unity, Unreal Engine, Meta Quest, CAVE2), and data pipelines for HPC-scale datasets. Past and current projects include browser-based and immersive exploration of cosmological simulation data, auditing how LLM agents behave in scientific workflows, mixed-reality visualization of volumetric medical imaging, and tracked physical props in CAVE2. I hold a B.Sc. in Computational Science and Engineering from Kean University, where I graduated summa cum laude with Honors Distinction in Research.</p>
 
-        <p>Beyond research, I'm drawn to the boundary between computation and experience, particularly how real-time rendering and immersive technologies can make scientific data not just interpretable, but compelling. This conviction shapes my approach to visualization: the tools we build for science should be as engaging as they are functional.</p>
-        <h4 id="news" style="margin-top:14px">News</h4>
-        <ul class="list">
-          <li><time>Spring 2027:</time> Poster at the DIV Workshop (Jan 4) on mixed-reality visualization of volumetric OCT.</li>
-          <li><time>Fall 2026:</time> OpenCosmo paper accepted at The Open Journal of Astrophysics.</li>
-          <li><time>Fall 2026:</time> Judge for the ACM CHI 2027 Digital Experience Competition.</li>
-          <li><time>Fall 2026:</time> E-poster presentation at SC26; volunteered with Women in HPC.</li>
-          <li><time>Fall 2026:</time> Presented PropLink at EVL's <a href="https://www.evl.uic.edu/news/2026/2026-12-03-3039/" target="_blank">CS 428 Student XR Project Exhibition</a>.</li>
-          <li><time>Fall 2026:</time> Passed my PhD Written Comprehensive Exam (WCP).</li>
-          <li><time>Fall 2026:</time> Released a preprint on auditing behavioral detectors in agent evaluation.</li>
-          <li><time>Fall 2026:</time> Poster presentation at IEEE CLUSTER 2026.</li>
-          <li><time>Fall 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
-          <li><time>Summer 2026:</time> Redeployed OVA, fully integrated in the OpenCosmo Compute Portal.</li>
-          <li><time>Summer 2026:</time> OpenCosmo preprint posted to arXiv (July 17, 2026).</li>
-          <li><time>Summer 2026:</time> Core Values Recognition, Argonne National Laboratory.</li>
-          <li><time>Summer 2026:</time> Presented OVA at the "Explore a Galaxy Cluster" exhibit and helped present how visualization pipelines run on the supercomputer at Argonne's Family Preview Day and Open House.</li>
-          <li><time>Summer 2026:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
-          <li><time>Spring 2026:</time> Poster presentation at GCASR 2026.</li>
-          <li><time>Spring 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
-          <li><time>Fall 2025:</time> Deployed the ALCF OpenCosmo Visualization Application.</li>
-          <li><time>Fall 2025:</time> Poster Presentation at eScience Conference 2025.</li>
-          <li><time>Fall 2025:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
-          <li><time>Summer 2025:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
-          <li><time>Spring 2025:</time> Teaching Assistant for CS 107 at UIC.</li>
-          <li><time>Spring 2025:</time> Began PhD in Computer Science at UIC.</li>
-          <li><time>Fall 2024:</time> Graduated with a B.Sc. in Computational Science and Engineering (Summa Cum Laude) from Kean University.</li>
-          <li><time>Summer 2024:</time> Featured in ALCF News — "Summer students tackle supercomputing and AI research projects".</li>
-          <li><time>Summer 2024:</time> Presented immersive visualization work at Sandia XR Conference and KEAN Research Days.</li>
-          <li><time>Summer 2024:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
-          <li><time>Fall 2023:</time> Featured in ALCF News and HPCwire — "Summer interns gain hands-on experience with Argonne supercomputers".</li>
-          <li><time>Summer 2023:</time> Co-developed VR particle data timelapse series at Argonne National Lab.</li>
-          <li><time>Summer 2023:</time> Visiting undergraduate student researcher at the Argonne Leadership Computing Facility.</li>
-          <li><time>Fall 2021:</time> Began B.Sc. at Kean University.</li>
-        </ul>
-    </section>
+      <p>Beyond research, I'm drawn to the boundary between computation and experience, particularly how real-time rendering and immersive technologies can make scientific data not just interpretable, but compelling. This conviction shapes my approach to visualization: the tools we build for science should be as engaging as they are functional.</p>
 
-    <section id="contact" style="margin-top:18px">
-        <h3>Contact</h3>
-        <div>
-          <div><b>Email:</b> <a href="mailto:iaden@uic.edu">iaden@uic.edu</a></div>
-          <div><b>Office:</b> EVL UIC</div>
-          <div><b>Location:</b> Chicago, IL</div>
-          <div><b>Open to:</b> Research collaborations, Journal review, Mentoring, Industry internships</div>
+      <div id="news" class="section-head" style="margin-top:16px">
+        <h4 style="margin:0">News</h4>
+        <div class="filter-bar" id="news-filters">
+          <button type="button" class="filter-btn" data-news-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-news-filter="papers" aria-pressed="false">Papers</button>
+          <button type="button" class="filter-btn" data-news-filter="talks" aria-pressed="false">Talks &amp; Demos</button>
+          <button type="button" class="filter-btn" data-news-filter="awards" aria-pressed="false">Awards &amp; Roles</button>
+          <button type="button" class="filter-btn" id="news-toggle-all" aria-pressed="false">Show earlier</button>
         </div>
+      </div>
+
+      <ul class="list" id="news-list">
+        <li class="news-item" data-cat="talks" data-thread="oct"><time>Spring 2027:</time> Poster at the DIV Workshop (Jan 4) on mixed-reality visualization of volumetric OCT.</li>
+        <li class="news-item" data-cat="papers" data-thread="ova"><time>Fall 2026:</time> OpenCosmo paper accepted at The Open Journal of Astrophysics.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2026:</time> Judge for the ACM CHI 2027 Digital Experience Competition.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Fall 2026:</time> E-poster presentation at SC26; volunteered with Women in HPC.</li>
+        <li class="news-item" data-cat="talks" data-thread="proplink cave2"><time>Fall 2026:</time> Presented PropLink at EVL's <a href="https://www.evl.uic.edu/news/2026/2026-12-03-3039/" target="_blank" rel="noopener noreferrer">CS 428 Student XR Project Exhibition</a>.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2026:</time> Passed my PhD Written Comprehensive Exam (WCP).</li>
+        <li class="news-item" data-cat="papers" data-thread="agents"><time>Fall 2026:</time> Released a preprint on auditing behavioral detectors in agent evaluation.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Fall 2026:</time> Poster presentation at IEEE CLUSTER 2026.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Summer 2026:</time> Redeployed OVA, fully integrated in the OpenCosmo Compute Portal.</li>
+        <li class="news-item" data-cat="papers" data-thread="ova"><time>Summer 2026:</time> OpenCosmo preprint posted to arXiv (July 17, 2026).</li>
+        <li class="news-item" data-cat="awards"><time>Summer 2026:</time> Core Values Recognition, Argonne National Laboratory.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Summer 2026:</time> Presented OVA at the "Explore a Galaxy Cluster" exhibit and helped present how visualization pipelines run on the supercomputer at Argonne's Family Preview Day and Open House.</li>
+        <li class="news-item" data-cat="awards"><time>Summer 2026:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Spring 2026:</time> Poster presentation at GCASR 2026.</li>
+        <li class="news-item" data-cat="awards"><time>Spring 2026:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Fall 2025:</time> Deployed the ALCF OpenCosmo Visualization Application.</li>
+        <li class="news-item" data-cat="talks" data-thread="ova"><time>Fall 2025:</time> Poster Presentation at eScience Conference 2025.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2025:</time> Research Assistant at the Electronic Visualization Laboratory.</li>
+        <li class="news-item" data-cat="awards"><time>Summer 2025:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+        <li class="news-item" data-cat="awards"><time>Spring 2025:</time> Teaching Assistant for CS 107 at UIC.</li>
+        <li class="news-item" data-cat="awards"><time>Spring 2025:</time> Began PhD in Computer Science at UIC.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2024:</time> Graduated with a B.Sc. in Computational Science and Engineering (Summa Cum Laude) from Kean University.</li>
+        <li class="news-item" data-cat="talks"><time>Summer 2024:</time> Featured in ALCF News — "Summer students tackle supercomputing and AI research projects".</li>
+        <li class="news-item" data-cat="talks" data-thread="vr"><time>Summer 2024:</time> Presented immersive visualization work at Sandia XR Conference and KEAN Research Days.</li>
+        <li class="news-item" data-cat="awards"><time>Summer 2024:</time> Research Aide at the Argonne Leadership Computing Facility.</li>
+        <li class="news-item" data-cat="talks"><time>Fall 2023:</time> Featured in ALCF News and HPCwire — "Summer interns gain hands-on experience with Argonne supercomputers".</li>
+        <li class="news-item" data-cat="talks" data-thread="vr"><time>Summer 2023:</time> Co-developed VR particle data timelapse series at Argonne National Lab.</li>
+        <li class="news-item" data-cat="awards"><time>Summer 2023:</time> Visiting undergraduate student researcher at the Argonne Leadership Computing Facility.</li>
+        <li class="news-item" data-cat="awards"><time>Fall 2021:</time> Began B.Sc. at Kean University.</li>
+      </ul>
     </section>
 
-    <section id="publications" style="margin-top:18px">
-      <h3>Publications</h3>
+    <section id="contact">
+      <h3>Contact</h3>
+      <div>
+        <div><b>Email:</b> <a href="mailto:iaden@uic.edu">iaden@uic.edu</a></div>
+        <div><b>Office:</b> EVL UIC</div>
+        <div><b>Location:</b> Chicago, IL</div>
+        <div><b>Open to:</b> Research collaborations, Journal review, Mentoring, Industry internships</div>
+      </div>
+    </section>
 
-      <div class="card pub">
-        <div class="title">OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations</div>
+    <section id="publications">
+      <div class="section-head">
+        <h3>Publications</h3>
+        <div class="filter-bar" id="pub-filters">
+          <button type="button" class="filter-btn" data-pub-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-pub-filter="cosmology" aria-pressed="false">Cosmology</button>
+          <button type="button" class="filter-btn" data-pub-filter="webgpu-webxr" aria-pressed="false">WebGPU / WebXR</button>
+          <button type="button" class="filter-btn" data-pub-filter="agents" aria-pressed="false">Agents</button>
+          <button type="button" class="filter-btn" data-pub-filter="vr-cave2" aria-pressed="false">VR / CAVE2</button>
+        </div>
+      </div>
+
+      <div class="card pub" data-topics="cosmology webgpu-webxr" data-thread="ova">
+        <div class="pub-top">
+          <div class="title">OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations</div>
+          <div class="pub-tags"><span class="pub-tag">Cosmology</span><span class="pub-tag">WebGPU / WebXR</span></div>
+        </div>
         <div class="authors">Patrick R. Wells, Michael Buehlmann, Patricia Larsen, William M. Hicks, Manpreet Dhillon, Idunnuoluwa A. Adeniji, Katrin Heitmann, Salman Habib, et al.</div>
         <div class="meta">The Open Journal of Astrophysics, 2026</div>
         <div class="links">
-          <a href="https://arxiv.org/abs/2607.16059" target="_blank">arXiv</a>
-          <a href="https://astro.theoj.org/article/177523-opencosmo-community-portal-and-analysis-framework-for-flagship-cosmological-simulations" target="_blank">The Open Journal of Astrophysics</a>
+          <a href="https://arxiv.org/abs/2607.16059" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <a href="https://astro.theoj.org/article/177523-opencosmo-community-portal-and-analysis-framework-for-flagship-cosmological-simulations" target="_blank" rel="noopener noreferrer">The Open Journal of Astrophysics</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@article{wells2026opencosmo,&#10;  title={OpenCosmo: Community Portal and Analysis Framework for Flagship Cosmological Simulations},&#10;  author={Wells, Patrick R. and Buehlmann, Michael and Larsen, Patricia and Adeniji, Idunnuoluwa A. and others},&#10;  journal={The Open Journal of Astrophysics},&#10;  year={2026}&#10;}">Copy BibTeX</button>
         </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation</div>
+      <div class="card pub" data-topics="agents" data-thread="agents">
+        <div class="pub-top">
+          <div class="title">What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation</div>
+          <div class="pub-tags"><span class="pub-tag">Agents</span></div>
+        </div>
         <div class="authors">Idunnuoluwa Adeniji, Shilpika, Michael E. Papka</div>
         <div class="meta">Preprint, 2026</div>
-        <div class="links"><a href="https://arxiv.org/abs/2610.30491" target="_blank">arXiv</a></div>
+        <div class="links">
+          <a href="https://arxiv.org/abs/2610.30491" target="_blank" rel="noopener noreferrer">arXiv</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@misc{adeniji2026auditing,&#10;  title={What the Trace Shows and What the Label Says: Auditing Behavioral Detectors in Agent Evaluation},&#10;  author={Adeniji, Idunnuoluwa and Shilpika and Papka, Michael E.},&#10;  year={2026},&#10;  eprint={2610.30491},&#10;  archivePrefix={arXiv}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">OpenCosmo Visualization Application: Migrating a Client-Side Cosmological Particle Viewer from WebGL2 to WebGPU</div>
+      <div class="card pub" data-topics="webgpu-webxr cosmology" data-thread="ova">
+        <div class="pub-top">
+          <div class="title">OpenCosmo Visualization Application: Migrating a Client-Side Cosmological Particle Viewer from WebGL2 to WebGPU</div>
+          <div class="pub-tags"><span class="pub-tag">WebGPU / WebXR</span><span class="pub-tag">Cosmology</span></div>
+        </div>
         <div class="authors">Idunnuoluwa Adeniji, Joseph A. Insley, Michael E. Papka</div>
         <div class="meta">IEEE CLUSTER 2026</div>
-        <div class="links"><a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank">Paper</a></div>
+        <div class="links">
+          <a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank" rel="noopener noreferrer">Paper</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@inproceedings{adeniji2026ova,&#10;  title={OpenCosmo Visualization Application: Migrating a Client-Side Cosmological Particle Viewer from WebGL2 to WebGPU},&#10;  author={Adeniji, Idunnuoluwa and Insley, Joseph A. and Papka, Michael E.},&#10;  booktitle={IEEE CLUSTER},&#10;  year={2026}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">OpenCosmo Visualization: In-Browser Exploration of Cosmological Particle Data</div>
+      <div class="card pub" data-topics="webgpu-webxr cosmology" data-thread="ova">
+        <div class="pub-top">
+          <div class="title">OpenCosmo Visualization: In-Browser Exploration of Cosmological Particle Data</div>
+          <div class="pub-tags"><span class="pub-tag">WebGPU / WebXR</span><span class="pub-tag">Cosmology</span></div>
+        </div>
         <div class="authors">Idunnuoluwa A. Adeniji, Joseph A. Insley, Michael E. Papka</div>
         <div class="meta">SC26 (e-poster)</div>
-        <div class="links"><a href="https://sc26.supercomputing.org/proceedings/eposters/eposter_files/int_post103s2-file3.pdf" target="_blank">Paper</a></div>
+        <div class="links">
+          <a href="https://sc26.supercomputing.org/proceedings/eposters/eposter_files/int_post103s2-file3.pdf" target="_blank" rel="noopener noreferrer">Paper</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@inproceedings{adeniji2026sc26,&#10;  title={OpenCosmo Visualization: In-Browser Exploration of Cosmological Particle Data},&#10;  author={Adeniji, Idunnuoluwa A. and Insley, Joseph A. and Papka, Michael E.},&#10;  booktitle={SC26 E-Posters},&#10;  year={2026}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">Interactive Exploration of HACC Cosmology Data using WebXR</div>
+      <div class="card pub" data-topics="webgpu-webxr vr-cave2" data-thread="ova">
+        <div class="pub-top">
+          <div class="title">Interactive Exploration of HACC Cosmology Data using WebXR</div>
+          <div class="pub-tags"><span class="pub-tag">WebGPU / WebXR</span><span class="pub-tag">VR / CAVE2</span></div>
+        </div>
         <div class="authors">Idunnuoluwa Adeniji et al.</div>
         <div class="meta">eScience 2025</div>
-        <div class="links"><a href="https://ieeexplore.ieee.org/document/11181541" target="_blank">Paper</a></div>
+        <div class="links">
+          <a href="https://ieeexplore.ieee.org/document/11181541" target="_blank" rel="noopener noreferrer">Paper</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@inproceedings{adeniji2025webxr,&#10;  title={Interactive Exploration of HACC Cosmology Data using WebXR},&#10;  author={Adeniji, Idunnuoluwa and others},&#10;  booktitle={IEEE eScience},&#10;  year={2025}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">Exploring Large-Scale Scientific Data in Virtual Reality</div>
+      <div class="card pub" data-topics="vr-cave2" data-thread="vr">
+        <div class="pub-top">
+          <div class="title">Exploring Large-Scale Scientific Data in Virtual Reality</div>
+          <div class="pub-tags"><span class="pub-tag">VR / CAVE2</span></div>
+        </div>
         <div class="authors">Idunnuoluwa Adeniji et al.</div>
         <div class="meta">LDAV 2024</div>
-        <div class="links"><a href="https://www.computer.org/csdl/proceedings-article/ldav/2024/169200a075/22gEhU9bfyg" target="_blank">Paper</a></div>
+        <div class="links">
+          <a href="https://www.computer.org/csdl/proceedings-article/ldav/2024/169200a075/22gEhU9bfyg" target="_blank" rel="noopener noreferrer">Paper</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@inproceedings{adeniji2024ldav,&#10;  title={Exploring Large-Scale Scientific Data in Virtual Reality},&#10;  author={Adeniji, Idunnuoluwa and others},&#10;  booktitle={IEEE LDAV},&#10;  year={2024}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
 
-      <div class="card pub">
-        <div class="title">Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience</div>
+      <div class="card pub" data-topics="vr-cave2" data-thread="vr">
+        <div class="pub-top">
+          <div class="title">Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience</div>
+          <div class="pub-tags"><span class="pub-tag">VR / CAVE2</span></div>
+        </div>
         <div class="authors">Idunnuoluwa Adeniji et al.</div>
         <div class="meta">Journal of Computational Science Education</div>
-        <div class="links"><a href="https://doi.org/10.22369/issn.2153-4136/15/1/7" target="_blank">Paper</a></div>
+        <div class="links">
+          <a href="https://doi.org/10.22369/issn.2153-4136/15/1/7" target="_blank" rel="noopener noreferrer">Paper</a>
+          <button type="button" class="btn sm copy-bibtex" data-bibtex="@article{adeniji2024unity,&#10;  title={Using Unity for Scientific Visualization as a Course-based Undergraduate Research Experience},&#10;  author={Adeniji, Idunnuoluwa and others},&#10;  journal={Journal of Computational Science Education},&#10;  year={2024}&#10;}">Copy BibTeX</button>
+        </div>
       </div>
     </section>
 
-    <section id="projects" style="margin-top:18px">
+    <section id="projects">
       <h3>Projects</h3>
 
-      <div class="card project-card">
-        <img 
-          src="assets/images/projects/vis-app.png" 
-          alt="OpenCosmo Visualization Application interface for HACC data exploration"
-        >
+      <div class="card project-card" data-thread="ova">
+        <img src="assets/images/projects/vis-app.png" alt="OpenCosmo Visualization Application interface for HACC data exploration">
         <h4>OpenCosmo Visualization Application (OVA)</h4>
         <div class="meta">
-          Browser-based WebXR tool for exploring HACC cosmology data, integrated into the ALCF OpenCosmo portal and deployed in Fall 2025. I designed and developed it, and in 2026 migrated its rendering pipeline from WebGL2 to WebGPU. The WebGPU backend sustains 120 FPS up to 82.6M particles with about half the memory of the WebGL2 version, which loses its rendering context past roughly 50M particles (benchmarked on an NVIDIA RTX 4060 Laptop GPU). Presented at IEEE CLUSTER 2026, SC26, GCASR 2026, and eScience 2025.
+          Browser-based WebXR tool for exploring HACC cosmology data, integrated into the ALCF OpenCosmo portal and deployed in Fall 2025. I designed and developed it, and in 2026 migrated its rendering pipeline from WebGL2 to WebGPU. Presented at IEEE CLUSTER 2026, SC26, GCASR 2026, and eScience 2025.
+        </div>
+        <div class="bench-toggle" role="group" aria-label="OVA backend comparison">
+          <button type="button" data-backend="webgpu" aria-pressed="true">WebGPU Backend</button>
+          <button type="button" data-backend="webgl2" aria-pressed="false">WebGL2 Baseline</button>
+        </div>
+        <div class="meta" id="ova-bench-readout">
+          Sustains 120 FPS up to 82.6M particles with roughly half the memory of WebGL2 (RTX 4060 Laptop GPU benchmark).
         </div>
         <div class="links">
-          <a href="https://cosmoexplorer.alcf.anl.gov/tasks/visualize-halo-query" target="_blank">Web application</a>
-          <a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank">CLUSTER 2026 paper</a>
-          <a href="https://arxiv.org/abs/2607.16059" target="_blank">OpenCosmo paper</a>
+          <a href="https://cosmoexplorer.alcf.anl.gov/tasks/visualize-halo-query" target="_blank" rel="noopener noreferrer" class="primary">Launch web app</a>
+          <a href="https://www.computer.org/csdl/proceedings-article/cluster/2026/309300a501/2kI8QjnxkDS" target="_blank" rel="noopener noreferrer">CLUSTER 2026 paper</a>
+          <a href="https://arxiv.org/abs/2607.16059" target="_blank" rel="noopener noreferrer">OpenCosmo paper</a>
         </div>
       </div>
 
-      <div class="card project-card">
+      <div class="card project-card" data-thread="oct">
         <h4>Mixed-Reality Visualization and Registration of Volumetric Optical Coherence Tomography</h4>
-        <div class="meta">
-          Poster at the DIV Workshop, January 4, 2027. Part of the I³ (Image, Insight, Intervention: AI for Medical Imaging) project.
-        </div>
-        <div class="links">
-          <a href="https://mpapka.github.io/projects/i3/" target="_blank">Project overview</a>
-        </div>
+        <div class="meta">Poster at the DIV Workshop, January 4, 2027. Part of the I³ (Image, Insight, Intervention: AI for Medical Imaging) project.</div>
+        <div class="links"><a href="https://mpapka.github.io/projects/i3/" target="_blank" rel="noopener noreferrer">Project overview</a></div>
       </div>
 
-      <div class="card project-card">
+      <div class="card project-card" data-thread="agents">
         <h4>Auditing Behavioral Detectors in Agent Evaluation</h4>
-        <div class="meta">
-          Examines whether the detectors used to evaluate LLM agents match what agent traces actually show.
-        </div>
-        <div class="links">
-          <a href="https://arxiv.org/abs/2610.30491" target="_blank">Preprint</a>
-        </div>
+        <div class="meta">Examines whether the detectors used to evaluate LLM agents match what agent traces actually show.</div>
+        <div class="links"><a href="https://arxiv.org/abs/2610.30491" target="_blank" rel="noopener noreferrer">Preprint</a></div>
         <div class="note">An audit and visualization toolkit for scientists' own agent traces is in development.</div>
       </div>
 
-      <div class="card project-card">
-         <div class="gallery">
-          <a href="assets/images/projects/Prop1.jpg" target="_blank"><img src="assets/images/projects/Prop1.jpg" alt="PropLink in the CAVE2 at EVL, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/prop2.jpg" target="_blank"><img src="assets/images/projects/prop2.jpg" alt="PropLink in the CAVE2 at EVL, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/prop3.jpg" target="_blank"><img src="assets/images/projects/prop3.jpg" alt="PropLink in the CAVE2 at EVL, photo 3" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/prop4.jpg" target="_blank"><img src="assets/images/projects/prop4.jpg" alt="PropLink in the CAVE2 at EVL, photo 4" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/prop5.jpg" target="_blank"><img src="assets/images/projects/prop5.jpg" alt="PropLink in the CAVE2 at EVL, photo 5" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/pop6.jpg" target="_blank"><img src="assets/images/projects/pop6.jpg" alt="PropLink in the CAVE2 at EVL, photo 6" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/prop7.jpg" target="_blank"><img src="assets/images/projects/prop7.jpg" alt="PropLink in the CAVE2 at EVL, photo 7" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <div class="card project-card" data-thread="proplink cave2">
+        <div class="gallery">
+          <a href="assets/images/projects/Prop1.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/Prop1.jpg" alt="PropLink in the CAVE2 at EVL, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop2.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop2.jpg" alt="PropLink in the CAVE2 at EVL, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop3.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop3.jpg" alt="PropLink in the CAVE2 at EVL, photo 3" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop4.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop4.jpg" alt="PropLink in the CAVE2 at EVL, photo 4" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop5.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop5.jpg" alt="PropLink in the CAVE2 at EVL, photo 5" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/pop6.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/pop6.jpg" alt="PropLink in the CAVE2 at EVL, photo 6" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/prop7.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop7.jpg" alt="PropLink in the CAVE2 at EVL, photo 7" loading="lazy" onerror="this.parentElement.remove()"></a>
         </div>
-          <h4>PropLink</h4>
-        <div class="meta">
-          Lets users bring their own physical prop into the CAVE2 and pair it as a tracked controller. Users paint across the full CAVE2 wall with a tracked 3D-printed brush and palette, and a small user study on a batting scene asked how a held prop should be shown on the screens. Built with Aaqel Shaik at EVL for CS 428.
-        </div>
+        <h4>PropLink</h4>
+        <div class="meta">Lets users bring their own physical prop into the CAVE2 and pair it as a tracked controller. Users paint across the full CAVE2 wall with a tracked 3D-printed brush and palette, and a small user study on a batting scene asked how a held prop should be shown on the screens. Built with Aaqel Shaik at EVL for CS 428.</div>
       </div>
 
-      <div class="card project-card">
-          <div class="gallery pair">
-          <a href="assets/images/projects/sparky1.jpg" target="_blank"><img src="assets/images/projects/sparky1.jpg" alt="Sparky, a Misty II social robot, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
-          <a href="assets/images/projects/sparky2.jpg" target="_blank"><img src="assets/images/projects/sparky2.jpg" alt="Sparky, a Misty II social robot, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
+      <div class="card project-card" data-thread="hri">
+        <div class="gallery pair">
+          <a href="assets/images/projects/sparky1.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/sparky1.jpg" alt="Sparky, a Misty II social robot, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
+          <a href="assets/images/projects/sparky2.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/sparky2.jpg" alt="Sparky, a Misty II social robot, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
         </div>
         <h4>Sparky: A Social Robot for Campus Public Spaces</h4>
-        <div class="meta">
-          A Misty II robot that gives students a quick break between classes. Passersby say a number for a pep talk, a dance, directions to their class, or a breathing break, and Sparky stays quiet until someone chooses to engage. I built its speech recognition and proximity sensing in Python and brought the team's features together into one workflow (team project, CS 531).
-        </div>
+        <div class="meta">A Misty II robot that gives students a quick break between classes. Passersby say a number for a pep talk, a dance, directions to their class, or a breathing break, and Sparky stays quiet until someone chooses to engage. I built its speech recognition and proximity sensing in Python and brought the team's features together into one workflow (team project, CS 531).</div>
       </div>
 
-      <div class="card project-card">
-        <img 
-          src="assets/images/projects/sceneall.png" 
-          alt="VR visualization of HACC cosmology data"
-        >
+      <div class="card project-card" data-thread="vr">
+        <img src="assets/images/projects/sceneall.png" alt="VR visualization of HACC cosmology data">
         <h4>Exploring Large-Scale Scientific Data in Virtual Reality</h4>
-        <div class="meta">
-          Unity-based VR tool for HACC cosmology data exploration.
-        </div>
+        <div class="meta">Unity-based VR tool for HACC cosmology data exploration.</div>
       </div>
 
-      <div class="card project-card">
-        <img 
-          src="assets/images/projects/Exhibition all.png" 
-          alt="Guardian of the Sea visualization project"
-        >
+      <div class="card project-card" data-thread="cave2">
+        <img src="assets/images/projects/Exhibition all.png" alt="Guardian of the Sea visualization project">
         <h4>Guardian of the Sea</h4>
-        <div class="meta">
-          Visualization project inspired by UN SDG Life Below Water, educating about pollution.
-        </div>
+        <div class="meta">CAVE2 visualization project inspired by UN SDG Life Below Water, educating about pollution.</div>
       </div>
 
-      <div class="card project-card">
-        <img 
-          src="assets/images/projects/hacc-vr.png" 
-          alt="VR particle data timelapse visualization"
-        >
+      <div class="card project-card" data-thread="vr">
+        <img src="assets/images/projects/hacc-vr.png" alt="VR particle data timelapse visualization">
         <h4>Particle Data Timelapse in VR</h4>
-        <div class="meta">
-          Developed immersive timelapse visualizations of particle data using ParaView and Unity.
-        </div>
+        <div class="meta">Developed immersive timelapse visualizations of particle data using ParaView and Unity.</div>
       </div>
     </section>
 
-    <section id="skills" style="margin-top:18px">
+    <section id="skills">
       <h3>Skills</h3>
       <div class="skills">
-        <div class="card">
-          <h4>Languages</h4>
-          <div class="chips">
-            <span class="chip">Python</span>
-            <span class="chip">JavaScript</span>
-            <span class="chip">C#</span>
-            <span class="chip">C++</span>
-            <span class="chip">Java</span>
-            <span class="chip">WGSL</span>
-          </div>
-        </div>
-        <div class="card">
-          <h4>Web Graphics</h4>
-          <div class="chips">
-            <span class="chip">WebGPU</span>
-            <span class="chip">WebGL2</span>
-            <span class="chip">WebXR</span>
-            <span class="chip">WebAssembly</span>
-            <span class="chip">Babylon.js</span>
-          </div>
-        </div>
-        <div class="card">
-          <h4>Immersive &amp; Engines</h4>
-          <div class="chips">
-            <span class="chip">Unity</span>
-            <span class="chip">Unreal Engine</span>
-            <span class="chip">Meta Quest</span>
-            <span class="chip">Apple Vision Pro</span>
-            <span class="chip">CAVE2</span>
-          </div>
-        </div>
-        <div class="card">
-          <h4>Data &amp; Scientific Computing</h4>
-          <div class="chips">
-            <span class="chip">ParaView</span>
-            <span class="chip">Apache Parquet</span>
-            <span class="chip">Apache Arrow</span>
-            <span class="chip">HPC data pipelines</span>
-          </div>
-        </div>
+        <div class="card"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">WGSL</span></div></div>
+        <div class="card"><h4>Web Graphics</h4><div class="chips"><span class="chip">WebGPU</span><span class="chip">WebGL2</span><span class="chip">WebXR</span><span class="chip">WebAssembly</span><span class="chip">Babylon.js</span><span class="chip">Three.js</span></div></div>
+        <div class="card"><h4>Immersive &amp; Engines</h4><div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">Meta Quest</span><span class="chip">CAVE2</span></div></div>
+        <div class="card"><h4>Data &amp; Scientific Computing</h4><div class="chips"><span class="chip">ParaView</span><span class="chip">Apache Parquet</span><span class="chip">Apache Arrow</span><span class="chip">HPC data pipelines</span></div></div>
       </div>
     </section>
 
-  <section id="resume" style="margin-top:18px">
-    <h3>Resume</h3>
-    <div class="card">
-      <p class="meta">Current 2026 • PDF</p>
-      <div class="cta" style="margin-bottom:14px">
-        <a 
-          class="btn" 
-          href="Idunnuoluwa_Adeniji_Resume_2026.pdf#view=FitH" 
-          target="_blank"
-        >
-          View in New Tab
-        </a>
+    <section id="resume">
+      <h3>Resume</h3>
+      <div class="card">
+        <p class="meta">Current 2026 • PDF</p>
+        <div class="cta" style="margin-bottom:14px">
+          <a class="btn" href="Idunnuoluwa_Adeniji_Resume_2026.pdf#view=FitH" target="_blank" rel="noopener noreferrer">View in New Tab</a>
+        </div>
+        <iframe src="Idunnuoluwa_Adeniji_Resume_2026.pdf" width="100%" height="600px" style="border:1px solid var(--border);border-radius:12px;" title="Resume preview"></iframe>
       </div>
-      <iframe 
-        src="Idunnuoluwa_Adeniji_Resume_2026.pdf" 
-        width="100%" 
-        height="600px"
-        style="border:1px solid var(--border); border-radius:12px;"
-        title="Resume preview"
-      ></iframe>
-    </div>
-  </section>
+    </section>
 
-
-    <div class="two-col" style="margin-top:18px">
+    <div class="two-col">
       <section id="teaching">
         <h3>Teaching</h3>
         <ul class="list">
@@ -599,7 +587,7 @@
           <li><b>Judge</b> — ACM CHI 2027 Digital Experience Competition</li>
           <li><b>Outreach</b> — Argonne Family Preview Day and Open House 2026 (OVA "Explore a Galaxy Cluster" exhibit and visualization pipelines demo)</li>
           <li><b>Presenter</b> — IEEE CLUSTER, SC26, Argonne CELS Division poster presentation, Argonne Learning on the Lawn, GCASR, eScience, Sandia XR Conference, KEAN Research Days, CAAV</li>
-          <li><b>Member</b> — IEEE, IEEE Computer Society, IEEE Women in Engineering, IEEE VGTC, ACM, ACM-W, National Society of Collegiate Scholars</li>
+          <li><b>Member</b> — IEEE, IEEE Computer Society, IEEE Women in Engineering, IEEE VGTC, ACM, ACM-W, Women in HPC, National Society of Collegiate Scholars</li>
           <li><b>Scholarships</b> — Kean STEM Scholarship, Bodzioch Scholarship for Advancement of Science</li>
           <li><b>Programs</b> — Sustainable Research Pathways participant</li>
           <li><b>Volunteer</b> — Women in HPC at SC26, Kean Cougar Volunteer, Argonne coding camp</li>
@@ -612,10 +600,446 @@
     <footer>
       <div>© <span id="year"></span> Idunnuoluwa Adeniji</div>
       <div class="socials">
-        <a href="http://www.linkedin.com/in/idunnuoluwa" target="_blank">LinkedIn</a>
+        <a href="http://www.linkedin.com/in/idunnuoluwa" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </footer>
   </div>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <nav class="z-rail" aria-label="Page sections">
+    <div class="z-rail-title">Redshift</div>
+    <div class="z-rail-sub">early universe ↓</div>
+    <div class="z-track">
+    <span class="z-rail-fill" aria-hidden="true"></span>
+    <ol>
+      <li><a href="#about"><span class="z">z = 10</span><span class="lbl">About</span></a></li>
+      <li><a href="#contact"><span class="z">z = 7</span><span class="lbl">Contact</span></a></li>
+      <li><a href="#publications"><span class="z">z = 4</span><span class="lbl">Publications</span></a></li>
+      <li><a href="#projects"><span class="z">z = 2</span><span class="lbl">Projects</span></a></li>
+      <li><a href="#skills"><span class="z">z = 1</span><span class="lbl">Skills</span></a></li>
+      <li><a href="#resume"><span class="z">z = 0.5</span><span class="lbl">Resume</span></a></li>
+      <li><a href="#teaching"><span class="z">z = 0.2</span><span class="lbl">Teaching</span></a></li>
+      <li><a href="#service"><span class="z">z = 0</span><span class="lbl">Service</span></a></li>
+    </ol>
+    </div>
+    <div class="z-rail-foot">today (z = 0)</div>
+  </nav>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery preview">
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-actions">
+          <button type="button" id="lightbox-prev" aria-label="Previous image">Prev</button>
+          <button type="button" id="lightbox-next" aria-label="Next image">Next</button>
+          <button type="button" id="lightbox-close" aria-label="Close preview">Close</button>
+        </div>
+      </div>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let motionPaused = (() => { try { return localStorage.getItem("motion") === "off"; } catch (_) { return false; } })();
+    const still = () => prefersReduced || motionPaused;
+    const toastEl = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+    }
+
+    // Theme switcher
+    const root = document.documentElement;
+    const themeBtns = [...document.querySelectorAll("[data-theme-choice]")];
+    function applyTheme(choice) {
+      if (choice === "auto") root.removeAttribute("data-theme");
+      else root.setAttribute("data-theme", choice);
+      themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === choice)));
+    }
+    const savedTheme = (() => { try { return localStorage.getItem("theme-choice"); } catch (_) { return null; } })() || "dark";
+    applyTheme(savedTheme);
+    themeBtns.forEach(b => b.addEventListener("click", () => {
+      applyTheme(b.dataset.themeChoice);
+      try { localStorage.setItem("theme-choice", b.dataset.themeChoice); localStorage.removeItem("theme"); } catch (_) {}
+    }));
+
+    // Hero particle field (pauses offscreen, respects theme contrast)
+    const canvas = document.getElementById("hero-canvas");
+    if (canvas && !prefersReduced) {
+      const ctx = canvas.getContext("2d");
+      const hero = canvas.parentElement;
+      let visible = true, raf = null;
+      const pointer = { x: -9999, y: -9999 };
+      const pts = Array.from({ length: 42 }, () => ({
+        x: Math.random(), y: Math.random(),
+        vx: (Math.random() - 0.5) * 0.00045,
+        vy: (Math.random() - 0.5) * 0.00045,
+        r: 1.2 + Math.random() * 1.8
+      }));
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(hero.clientWidth * dpr);
+        canvas.height = Math.floor(hero.clientHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener("resize", resize, { passive: true });
+      hero.addEventListener("pointermove", e => {
+        const r = hero.getBoundingClientRect();
+        pointer.x = e.clientX - r.left;
+        pointer.y = e.clientY - r.top;
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => { pointer.x = pointer.y = -9999; });
+
+      function draw() {
+        if (!visible) { raf = null; return; }
+        const cw = hero.clientWidth, ch = hero.clientHeight;
+        ctx.clearRect(0, 0, cw, ch);
+        const styles = getComputedStyle(root);
+        const dotColor = styles.getPropertyValue("--canvas-dot").trim() || "#0e7490";
+        const dotAlpha = parseFloat(styles.getPropertyValue("--canvas-alpha")) || 0.25;
+
+        for (const p of pts) {
+          p.x = (p.x + p.vx + 1) % 1;
+          p.y = (p.y + p.vy + 1) % 1;
+          let px = p.x * cw, py = p.y * ch;
+          const dx = pointer.x - px, dy = pointer.y - py, dist = Math.hypot(dx, dy);
+          if (dist < 110 && dist > 0) { px -= (dx / dist) * 10; py -= (dy / dist) * 10; }
+          ctx.globalAlpha = dotAlpha;
+          ctx.fillStyle = dotColor;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = motionPaused ? null : requestAnimationFrame(draw);
+      }
+      document.addEventListener("motionchange", () => { if (!raf) raf = requestAnimationFrame(draw); });
+
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(entries => {
+          visible = entries[0].isIntersecting;
+          if (visible && !raf) raf = requestAnimationFrame(draw);
+        }).observe(hero);
+      }
+      raf = requestAnimationFrame(draw);
+    }
+
+    // Publications filter + BibTeX copy
+    const pubs = [...document.querySelectorAll("#publications .pub")];
+    const pubBtns = [...document.querySelectorAll("[data-pub-filter]")];
+    pubBtns.forEach(btn => btn.addEventListener("click", () => {
+      const filter = btn.dataset.pubFilter;
+      pubBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      pubs.forEach(card => {
+        const topics = (card.dataset.topics || "").split(/\s+/);
+        card.classList.toggle("is-hidden", filter !== "all" && !topics.includes(filter));
+      });
+    }));
+
+    document.querySelectorAll(".copy-bibtex").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const text = btn.dataset.bibtex || "";
+        try { await navigator.clipboard.writeText(text); } catch (_) {
+          const ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        showToast("BibTeX copied");
+      });
+    });
+
+    // OVA backend benchmark toggle
+    const ovaNotes = {
+      webgpu: "Sustains 120 FPS up to 82.6M particles with roughly half the memory of WebGL2 (RTX 4060 Laptop GPU benchmark).",
+      webgl2: "Baseline WebGL2 backend loses its rendering context past roughly 50M particles on the same benchmark."
+    };
+    const ovaReadout = document.getElementById("ova-bench-readout");
+    document.querySelectorAll("[data-backend]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.backend;
+        document.querySelectorAll("[data-backend]").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        if (ovaReadout) ovaReadout.textContent = ovaNotes[mode];
+      });
+    });
+
+    // News filter + show earlier toggle
+    const newsItems = [...document.querySelectorAll("#news-list .news-item")];
+    const newsBtns = [...document.querySelectorAll("[data-news-filter]")];
+    const toggleEarlierBtn = document.getElementById("news-toggle-all");
+    let activeNewsFilter = "all", showEarlier = false;
+
+    function updateNews() {
+      newsItems.forEach((item, idx) => {
+        const matchesCat = activeNewsFilter === "all" || item.dataset.cat === activeNewsFilter;
+        const withinCap = showEarlier || activeNewsFilter !== "all" || idx < 8;
+        item.classList.toggle("is-hidden", !(matchesCat && withinCap));
+      });
+    }
+    newsBtns.forEach(btn => btn.addEventListener("click", () => {
+      activeNewsFilter = btn.dataset.newsFilter;
+      newsBtns.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      updateNews();
+    }));
+    toggleEarlierBtn?.addEventListener("click", () => {
+      showEarlier = !showEarlier;
+      toggleEarlierBtn.setAttribute("aria-pressed", String(showEarlier));
+      toggleEarlierBtn.textContent = showEarlier ? "Show recent" : "Show earlier";
+      updateNews();
+    });
+    updateNews();
+
+    // Gallery lightbox
+    const galleryImgs = [...document.querySelectorAll(".gallery img")];
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lightbox-img");
+    const lbCaption = document.getElementById("lightbox-caption");
+    let lbIndex = 0;
+
+    function openLightbox(idx) {
+      if (!galleryImgs.length) return;
+      lbIndex = (idx + galleryImgs.length) % galleryImgs.length;
+      const img = galleryImgs[lbIndex];
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = `${img.alt} (${lbIndex + 1}/${galleryImgs.length})`;
+      lightbox.classList.add("open");
+    }
+    function closeLightbox() { lightbox.classList.remove("open"); }
+
+    galleryImgs.forEach((img, idx) => {
+      img.closest("a")?.addEventListener("click", e => { e.preventDefault(); openLightbox(idx); });
+    });
+    document.getElementById("lightbox-prev")?.addEventListener("click", () => openLightbox(lbIndex - 1));
+    document.getElementById("lightbox-next")?.addEventListener("click", () => openLightbox(lbIndex + 1));
+    document.getElementById("lightbox-close")?.addEventListener("click", closeLightbox);
+    lightbox?.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+    window.addEventListener("keydown", e => {
+      if (!lightbox?.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+      if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+    });
+    // ---- Cosmic-web margins: scroll drives structure formation ----
+    (() => {
+      const cv = document.getElementById("web-canvas");
+      const wrapEl = document.querySelector(".wrap");
+      if (!cv || !wrapEl) return;
+      const ctx = cv.getContext("2d");
+
+      // Seeded RNG so the web looks the same on every visit
+      let seed = 20260627;
+      const rand = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+      const gauss = () => { let u = 0, v = 0; while (!u) u = rand(); while (!v) v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+
+      function buildSide(nNodes, nParticles) {
+        // Nodes (halos), stratified down the page
+        const nodes = [];
+        for (let i = 0; i < nNodes; i++) {
+          nodes.push({ x: 0.15 + rand() * 0.7, y: (i + 0.2 + rand() * 0.6) / nNodes, w: 0.5 + rand() });
+        }
+        // Filaments: each node links to its two nearest neighbours
+        const edges = [], seen = new Set();
+        nodes.forEach((a, i) => {
+          nodes.map((b, j) => [j, Math.hypot((a.x - b.x) * 0.6, a.y - b.y)])
+            .filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 2)
+            .forEach(([j]) => { const k = i < j ? i + "-" + j : j + "-" + i; if (!seen.has(k)) { seen.add(k); edges.push([i, j]); } });
+        });
+        const pts = [];
+        for (let i = 0; i < nParticles; i++) {
+          const r = rand();
+          const p = { sx: rand(), sy: rand(), ph: rand() * 6.283, sp: 0.4 + rand() * 0.6, kind: 0, hue: 0 };
+          if (r < 0.3) {                       // halo member
+            const n = nodes[Math.floor(rand() * nodes.length)];
+            p.tx = n.x; p.ty = n.y; p.ox = gauss() * 9 * n.w; p.oy = gauss() * 9 * n.w; p.kind = 2;
+            p.hue = rand() < 0.22 ? 1 : 0;
+          } else if (r < 0.82) {               // filament member
+            const [a, b] = edges[Math.floor(rand() * edges.length)];
+            const t = rand();
+            p.tx = nodes[a].x + (nodes[b].x - nodes[a].x) * t;
+            p.ty = nodes[a].y + (nodes[b].y - nodes[a].y) * t;
+            p.ox = gauss() * 4; p.oy = gauss() * 4; p.kind = 1;
+          } else {                             // void particle: barely moves
+            p.tx = p.sx; p.ty = p.sy; p.ox = 0; p.oy = 0;
+          }
+          pts.push(p);
+        }
+        return pts;
+      }
+      const sides = [buildSide(7, 620), buildSide(7, 620)];
+
+      let W = 0, H = 0, regions = [], active = false;
+      function layout() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const r = wrapEl.getBoundingClientRect();
+        const pad = 14;
+        regions = [
+          { x0: 190, x1: r.left + 20 - pad },          // left margin, clear of the redshift rail
+          { x0: r.right - 20 + pad, x1: W - pad }       // right margin
+        ];
+        active = getComputedStyle(cv).display !== "none" && regions.every(g => g.x1 - g.x0 > 60);
+      }
+
+      const scrollProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      };
+      let target = scrollProgress(), shown = target, raf = null, t0 = performance.now();
+
+      function draw(now) {
+        raf = null;
+        if (!active || document.hidden) return;
+        shown += (target - shown) * (still() ? 1 : 0.08);
+        const p = Math.min(1, shown * 1.15);
+        const e = p * p * (3 - 2 * p);                 // smoothstep: uniform -> cosmic web
+        const time = still() ? 0 : (now - t0) / 1000;
+        const st = getComputedStyle(root);
+        const c0 = st.getPropertyValue("--canvas-dot").trim() || "#0e7490";
+        const c1 = st.getPropertyValue("--accent2").trim() || "#5b21b6";
+        const baseA = parseFloat(st.getPropertyValue("--canvas-alpha")) || 0.25;
+
+        ctx.clearRect(0, 0, W, H);
+        sides.forEach((pts, si) => {
+          const g = regions[si], gw = g.x1 - g.x0, gh = H - 28;
+          ctx.save();
+          ctx.beginPath(); ctx.rect(g.x0 - 10, 0, gw + 20, H); ctx.clip();
+          for (const q of pts) {
+            const drift = (1 - 0.6 * e) * 3;
+            const sx = g.x0 + q.sx * gw, sy = 14 + q.sy * gh;
+            const tx = g.x0 + q.tx * gw + q.ox, ty = 14 + q.ty * gh + q.oy;
+            const x = sx + (tx - sx) * e + Math.sin(time * q.sp + q.ph) * drift;
+            const y = sy + (ty - sy) * e + Math.cos(time * q.sp * 0.8 + q.ph) * drift;
+            const a = q.kind === 2 ? baseA * (0.8 + 0.7 * e) : q.kind === 1 ? baseA * (0.75 + 0.25 * e) : baseA * (0.7 - 0.35 * e);
+            const rad = q.kind === 2 ? 1.1 + 0.9 * e : 1.05;
+            ctx.globalAlpha = Math.min(1, a);
+            ctx.fillStyle = q.hue ? c1 : c0;
+            ctx.beginPath(); ctx.arc(x, y, rad, 0, 6.283); ctx.fill();
+          }
+          ctx.restore();
+        });
+        ctx.globalAlpha = 1;
+        const settling = Math.abs(target - shown) > 0.0005;
+        if (!still() || settling) raf = requestAnimationFrame(draw);
+      }
+      const kick = () => { if (!raf && active) raf = requestAnimationFrame(draw); };
+
+      layout(); kick();
+      window.addEventListener("resize", () => { layout(); kick(); }, { passive: true });
+      window.addEventListener("scroll", () => { target = scrollProgress(); kick(); }, { passive: true });
+      document.addEventListener("visibilitychange", kick);
+      themeBtns.forEach(b => b.addEventListener("click", kick));
+      document.addEventListener("motionchange", kick);
+    })();
+
+    // ---- Pause / resume background motion ----
+    (() => {
+      const btn = document.getElementById("motion-toggle");
+      if (!btn) return;
+      if (prefersReduced) { btn.hidden = true; return; }   // OS setting already stops motion
+      const sync = () => {
+        btn.setAttribute("aria-pressed", String(motionPaused));
+        btn.textContent = motionPaused ? "Resume motion" : "Pause motion";
+      };
+      sync();
+      btn.addEventListener("click", () => {
+        motionPaused = !motionPaused;
+        try { localStorage.setItem("motion", motionPaused ? "off" : "on"); } catch (_) {}
+        sync();
+        document.dispatchEvent(new Event("motionchange"));
+      });
+    })();
+
+    // ---- Brushing & linking: hover or focus an item to light up its research thread ----
+    (() => {
+      const items = [...document.querySelectorAll("[data-thread]")];
+      if (!items.length) return;
+      const threadsOf = el => (el.dataset.thread || "").split(/\s+/).filter(Boolean);
+      const kindOf = el => el.classList.contains("pub") ? "pub" : el.classList.contains("project-card") ? "project" : "news";
+      const shares = (a, b) => threadsOf(a).some(t => threadsOf(b).includes(t));
+
+      // Static hint on each paper and project card, so links are discoverable even off-screen
+      items.forEach(el => {
+        if (kindOf(el) === "news") return;
+        const n = { pub: 0, project: 0, news: 0 };
+        items.forEach(o => { if (o !== el && shares(el, o)) n[kindOf(o)]++; });
+        const parts = [];
+        if (n.pub) parts.push(n.pub + (n.pub === 1 ? " paper" : " papers"));
+        if (n.project) parts.push(n.project + (n.project === 1 ? " project" : " projects"));
+        if (n.news) parts.push(n.news + " news");
+        if (!parts.length) return;
+        const hint = document.createElement("div");
+        hint.className = "link-hint";
+        hint.textContent = "Linked: " + parts.join(" · ");
+        el.appendChild(hint);
+      });
+
+      let current = null;
+      function clear() {
+        current = null;
+        document.body.classList.remove("linking");
+        items.forEach(o => o.classList.remove("linked", "link-src"));
+      }
+      function light(src) {
+        if (current === src) return;
+        clear();
+        current = src;
+        document.body.classList.add("linking");
+        src.classList.add("linked", "link-src");
+        items.forEach(o => { if (o !== src && shares(src, o)) o.classList.add("linked"); });
+      }
+      const canHover = window.matchMedia("(hover: hover)").matches;
+      items.forEach(el => {
+        if (canHover) {
+          el.addEventListener("mouseenter", () => light(el));
+          el.addEventListener("mouseleave", () => { if (current === el) clear(); });
+        }
+        el.addEventListener("focusin", () => light(el));
+        el.addEventListener("focusout", e => { if (!el.contains(e.relatedTarget)) clear(); });
+      });
+      window.addEventListener("keydown", e => { if (e.key === "Escape" && current) clear(); });
+    })();
+
+    // ---- Redshift section rail ----
+    (() => {
+      const rail = document.querySelector(".z-rail");
+      if (!rail) return;
+      const links = [...rail.querySelectorAll("a")];
+      const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+      const fill = rail.querySelector(".z-rail-fill");
+      
+      function update() {
+        const mid = window.innerHeight * 0.4;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        let idx = 0;
+        targets.forEach((el, i) => { if (el.getBoundingClientRect().top <= mid) idx = i; });
+        if (atBottom) idx = targets.length - 1;
+        links.forEach((a, i) => {
+          a.setAttribute("aria-current", String(i === idx));
+          a.classList.toggle("passed", i < idx);
+        });
+        if (fill && links[idx]) {
+          const top = links[0].getBoundingClientRect().top;
+          const cur = links[idx].getBoundingClientRect();
+          fill.style.height = Math.max(0, cur.top - top) + "px";
+        }
+      }
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return; ticking = true;
+        requestAnimationFrame(() => { ticking = false; update(); });
+      }, { passive: true });
+      window.addEventListener("resize", update, { passive: true });
+      update();
+    })();
+  </script>
 </body>
 </html>
