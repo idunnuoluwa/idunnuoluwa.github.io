@@ -874,6 +874,7 @@
       }
       const sides = [buildSide(7, 620), buildSide(7, 620)];
 
+      const railEl = document.querySelector(".z-rail");
       let W = 0, H = 0, regions = [], active = false;
       function layout() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -882,11 +883,18 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         const r = wrapEl.getBoundingClientRect();
         const pad = 14;
-        regions = [
-          { x0: 190, x1: r.left + 20 - pad },          // left margin, clear of the redshift rail
-          { x0: r.right - 20 + pad, x1: W - pad }       // right margin
-        ];
-        active = getComputedStyle(cv).display !== "none" && regions.every(g => g.x1 - g.x0 > 60);
+        const left = { x0: pad, x1: r.left + 20 - pad, hole: null };
+        const right = { x0: r.right - 20 + pad, x1: W - pad, hole: null };
+        // Keep particles out from under the redshift rail: start after it when there is room,
+        // otherwise fill the whole left margin and cut a gap around the rail
+        if (railEl && getComputedStyle(railEl).display !== "none") {
+          const rr = railEl.getBoundingClientRect();
+          if (left.x1 - (rr.right + 12) >= 80) left.x0 = rr.right + 12;
+          else left.hole = { x: rr.left - 12, y: rr.top - 14, w: rr.width + 24, h: rr.height + 28 };
+        }
+        // Each margin draws on its own, so a narrow left margin no longer blanks both sides
+        regions = [left, right].map(g => ({ ...g, on: g.x1 - g.x0 > 60 }));
+        active = getComputedStyle(cv).display !== "none" && regions.some(g => g.on);
       }
 
       const scrollProgress = () => {
@@ -910,8 +918,10 @@
         ctx.clearRect(0, 0, W, H);
         sides.forEach((pts, si) => {
           const g = regions[si], gw = g.x1 - g.x0, gh = H - 28;
+          if (!g.on) return;
           ctx.save();
-          ctx.beginPath(); ctx.rect(g.x0 - 10, 0, gw + 20, H); ctx.clip();
+          ctx.beginPath(); ctx.rect(g.x0 - 10, 0, gw + 20, H);
+          if (g.hole) { ctx.rect(g.hole.x, g.hole.y, g.hole.w, g.hole.h); ctx.clip("evenodd"); } else ctx.clip();
           for (const q of pts) {
             const drift = (1 - 0.6 * e) * 3;
             const sx = g.x0 + q.sx * gw, sy = 14 + q.sy * gh;
