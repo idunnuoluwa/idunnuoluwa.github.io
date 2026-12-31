@@ -250,6 +250,11 @@
     .project-card .links a.primary{background:var(--accent);border-color:transparent;color:var(--on-accent);font-weight:600}
     .project-card .links a.primary::after{color:inherit}
     .project-card .links a.primary:hover{filter:brightness(1.08);color:var(--on-accent)}
+    /* ---- Project grouping and date labels ---- */
+    .proj-group{margin:18px 0 4px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .proj-group:first-of-type{margin-top:6px}
+    .proj-when{display:inline-block;margin:0 0 6px;padding:2px 9px;border-radius:999px;border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+    .proj-when.current{border-color:var(--accent);color:var(--accent)}
   </style>
 </head>
 <body>
@@ -475,9 +480,11 @@
 
     <section id="projects">
       <h3>Projects</h3>
+      <h4 class="proj-group">Current</h4>
 
       <div class="card project-card" data-thread="ova">
         <img src="assets/images/projects/vis-app.png" alt="OpenCosmo Visualization Application interface for HACC data exploration">
+        <div class="proj-when current">2025 – Present</div>
         <h4>OpenCosmo Visualization Application (OVA)</h4>
         <div class="meta">
           Browser-based WebXR tool for exploring HACC cosmology data, integrated into the ALCF OpenCosmo portal and deployed in Fall 2025. I designed and developed it, and in 2026 migrated its rendering pipeline from WebGL2 to WebGPU. Presented at IEEE CLUSTER 2026, SC26, GCASR 2026, and eScience 2025.
@@ -497,18 +504,21 @@
       </div>
 
       <div class="card project-card" data-thread="oct">
+        <div class="proj-when current">2026 – Present</div>
         <h4>Mixed-Reality Visualization and Registration of Volumetric Optical Coherence Tomography</h4>
         <div class="meta">Poster at the DIV Workshop, January 4, 2027. Part of the I³ (Image, Insight, Intervention: AI for Medical Imaging) project.</div>
         <div class="links"><a href="https://mpapka.github.io/projects/i3/" target="_blank" rel="noopener noreferrer">Project overview</a></div>
       </div>
 
       <div class="card project-card" data-thread="agents">
+        <div class="proj-when current">2026 – Present</div>
         <h4>Auditing Behavioral Detectors in Agent Evaluation</h4>
         <div class="meta">Examines whether the detectors used to evaluate LLM agents match what agent traces actually show.</div>
         <div class="links"><a href="https://arxiv.org/abs/2610.30491" target="_blank" rel="noopener noreferrer">Preprint</a></div>
         <div class="note">An audit and visualization toolkit for scientists' own agent traces is in development.</div>
       </div>
 
+      <h4 class="proj-group">Earlier work</h4>
       <div class="card project-card" data-thread="proplink cave2">
         <div class="gallery">
           <a href="assets/images/projects/Prop1.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/Prop1.jpg" alt="PropLink in the CAVE2 at EVL, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
@@ -519,6 +529,7 @@
           <a href="assets/images/projects/pop6.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/pop6.jpg" alt="PropLink in the CAVE2 at EVL, photo 6" loading="lazy" onerror="this.parentElement.remove()"></a>
           <a href="assets/images/projects/prop7.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop7.jpg" alt="PropLink in the CAVE2 at EVL, photo 7" loading="lazy" onerror="this.parentElement.remove()"></a>
         </div>
+        <div class="proj-when">Fall 2026</div>
         <h4>PropLink</h4>
         <div class="meta">Lets users bring their own physical prop into the CAVE2 and pair it as a tracked controller. Users paint across the full CAVE2 wall with a tracked 3D-printed brush and palette, and a small user study on a batting scene asked how a held prop should be shown on the screens. Built with Aaqel Shaik at EVL for CS 428.</div>
       </div>
@@ -528,24 +539,28 @@
           <a href="assets/images/projects/sparky1.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/sparky1.jpg" alt="Sparky, a Misty II social robot, photo 1" loading="lazy" onerror="this.parentElement.remove()"></a>
           <a href="assets/images/projects/sparky2.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/sparky2.jpg" alt="Sparky, a Misty II social robot, photo 2" loading="lazy" onerror="this.parentElement.remove()"></a>
         </div>
+        <div class="proj-when">Fall 2026</div>
         <h4>Sparky: A Social Robot for Campus Public Spaces</h4>
         <div class="meta">A Misty II robot that gives students a quick break between classes. Passersby say a number for a pep talk, a dance, directions to their class, or a breathing break, and Sparky stays quiet until someone chooses to engage. I built its speech recognition and proximity sensing in Python and brought the team's features together into one workflow (team project, CS 531).</div>
       </div>
 
-      <div class="card project-card" data-thread="vr">
-        <img src="assets/images/projects/sceneall.png" alt="VR visualization of HACC cosmology data">
-        <h4>Exploring Large-Scale Scientific Data in Virtual Reality</h4>
-        <div class="meta">Unity-based VR tool for HACC cosmology data exploration.</div>
-      </div>
-
       <div class="card project-card" data-thread="cave2">
         <img src="assets/images/projects/Exhibition all.png" alt="Guardian of the Sea visualization project">
+        <div class="proj-when">Spring 2025</div>
         <h4>Guardian of the Sea</h4>
         <div class="meta">CAVE2 visualization project inspired by UN SDG Life Below Water, educating about pollution.</div>
       </div>
 
       <div class="card project-card" data-thread="vr">
+        <img src="assets/images/projects/sceneall.png" alt="VR visualization of HACC cosmology data">
+        <div class="proj-when">2023 – 2024</div>
+        <h4>Exploring Large-Scale Scientific Data in Virtual Reality</h4>
+        <div class="meta">Unity-based VR tool for HACC cosmology data exploration.</div>
+      </div>
+
+      <div class="card project-card" data-thread="vr">
         <img src="assets/images/projects/hacc-vr.png" alt="VR particle data timelapse visualization">
+        <div class="proj-when">2023</div>
         <h4>Particle Data Timelapse in VR</h4>
         <div class="meta">Developed immersive timelapse visualizations of particle data using ParaView and Unity.</div>
       </div>
