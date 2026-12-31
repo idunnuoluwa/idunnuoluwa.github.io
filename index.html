@@ -274,6 +274,7 @@
     .avatar-swap .avatar-alt{position:absolute;inset:0;opacity:0;background:var(--card);transition:opacity .25s ease}
     .avatar-swap:hover .avatar-alt{opacity:1}
     @media (prefers-reduced-motion: reduce){.avatar-swap .avatar-alt{transition:none}}
+    .proj-xr{display:inline-block;margin:0 0 6px 6px;padding:2px 9px;border-radius:999px;border:1px solid var(--accent2);font-size:12px;font-weight:600;color:var(--accent2)}
   </style>
 </head>
 <body>
@@ -336,7 +337,7 @@
       <h3>About</h3>
       <p>I'm a Ph.D. student in Computer Science at the University of Illinois Chicago and a member of the Electronic Visualization Laboratory (EVL), and I conduct research with the Argonne Leadership Computing Facility (ALCF) at Argonne National Laboratory. My research sits at the intersection of scientific visualization, high-performance computing, human–computer interaction, and immersive technologies. I ask how large-scale scientific data and computational processes can be made interpretable through interactive, accessible tools.</p>
 
-      <p>My work draws on browser-based GPU rendering (WebGPU, WebGL2, WebXR), immersive platforms (Unity, Unreal Engine, Meta Quest, CAVE2), and data pipelines for HPC-scale datasets. Past and current projects include browser-based and immersive exploration of cosmological simulation data, auditing how LLM agents behave in scientific workflows, mixed-reality visualization of volumetric medical imaging, and tracked physical props in CAVE2. I hold a B.Sc. in Computational Science and Engineering from Kean University, where I graduated summa cum laude with Honors Distinction in Research.</p>
+      <p>My work draws on browser-based GPU rendering (WebGPU, WebGL2, WebXR), immersive platforms (Unity, Unreal Engine, Meta Quest, CAVE2), and data pipelines for HPC-scale datasets. My scientific data exploration tools pair a browser or desktop interface with an XR extension, so the same data can be explored on a laptop or immersively in a headset or CAVE2. Past and current projects include browser-based and immersive exploration of cosmological simulation data, auditing how LLM agents behave in scientific workflows, mixed-reality visualization of volumetric medical imaging, and tracked physical props in CAVE2. I hold a B.Sc. in Computational Science and Engineering from Kean University, where I graduated summa cum laude with Honors Distinction in Research.</p>
 
       <p>Beyond research, I'm drawn to the boundary between computation and experience, particularly how real-time rendering and immersive technologies can make scientific data not just interpretable, but compelling. This conviction shapes my approach to visualization: the tools we build for science should be as engaging as they are functional.</p>
 
@@ -496,7 +497,7 @@
 
       <div class="card project-card" data-thread="ova">
         <img src="assets/images/projects/vis-app.png" alt="OpenCosmo Visualization Application interface for HACC data exploration">
-        <div class="proj-when current">2025 – Present</div>
+        <div class="proj-when current">2025 – Present</div><span class="proj-xr" title="Has an immersive XR version">XR mode · WebXR headset</span>
         <h4>OpenCosmo Visualization Application (OVA)</h4>
         <div class="meta">
           Browser-based WebXR tool for exploring HACC cosmology data, integrated into the ALCF OpenCosmo portal and deployed in Fall 2025. I designed and developed it, and in 2026 migrated its rendering pipeline from WebGL2 to WebGPU. Presented at IEEE CLUSTER 2026, SC26, GCASR 2026, and eScience 2025.
@@ -516,7 +517,7 @@
       </div>
 
       <div class="card project-card" data-thread="oct">
-        <div class="proj-when current">2026 – Present</div>
+        <div class="proj-when current">2026 – Present</div><span class="proj-xr" title="Has an immersive XR version">XR mode · Quest 3</span>
         <h4>Mixed-Reality Visualization and Registration of Volumetric Optical Coherence Tomography</h4>
         <div class="meta">Poster at the DIV Workshop, January 4, 2027. Part of the I³ (Image, Insight, Intervention: AI for Medical Imaging) project.</div>
         <div class="links"><a href="https://mpapka.github.io/projects/i3/" target="_blank" rel="noopener noreferrer">Project overview</a></div>
@@ -541,7 +542,7 @@
           <a href="assets/images/projects/pop6.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/pop6.jpg" alt="PropLink in the CAVE2 at EVL, photo 6" loading="lazy" onerror="this.parentElement.remove()"></a>
           <a href="assets/images/projects/prop7.jpg" target="_blank" rel="noopener noreferrer"><img src="assets/images/projects/prop7.jpg" alt="PropLink in the CAVE2 at EVL, photo 7" loading="lazy" onerror="this.parentElement.remove()"></a>
         </div>
-        <div class="proj-when">Fall 2026</div>
+        <div class="proj-when">Fall 2026</div><span class="proj-xr" title="Has an immersive XR version">XR mode · CAVE2</span>
         <h4>PropLink</h4>
         <div class="meta">Lets users bring their own physical prop into the CAVE2 and pair it as a tracked controller. Users paint across the full CAVE2 wall with a tracked 3D-printed brush and palette, and a small user study on a batting scene asked how a held prop should be shown on the screens. Built with Aaqel Shaik at EVL for CS 428.</div>
       </div>
@@ -558,21 +559,21 @@
 
       <div class="card project-card" data-thread="cave2">
         <img src="assets/images/projects/Exhibition all.png" alt="Guardian of the Sea visualization project">
-        <div class="proj-when">Spring 2025</div>
+        <div class="proj-when">Spring 2025</div><span class="proj-xr" title="Has an immersive XR version">XR mode · CAVE2</span>
         <h4>Guardian of the Sea</h4>
         <div class="meta">CAVE2 visualization project inspired by UN SDG Life Below Water, educating about pollution.</div>
       </div>
 
       <div class="card project-card" data-thread="vr">
         <img src="assets/images/projects/sceneall.png" alt="VR visualization of HACC cosmology data">
-        <div class="proj-when">2023 – 2024</div>
+        <div class="proj-when">2023 – 2024</div><span class="proj-xr" title="Has an immersive XR version">XR mode · VR headset</span>
         <h4>Exploring Large-Scale Scientific Data in Virtual Reality</h4>
         <div class="meta">Unity-based VR tool for HACC cosmology data exploration.</div>
       </div>
 
       <div class="card project-card" data-thread="vr">
         <img src="assets/images/projects/hacc-vr.png" alt="VR particle data timelapse visualization">
-        <div class="proj-when">2023</div>
+        <div class="proj-when">2023</div><span class="proj-xr" title="Has an immersive XR version">XR mode · VR headset</span>
         <h4>Particle Data Timelapse in VR</h4>
         <div class="meta">Developed immersive timelapse visualizations of particle data using ParaView and Unity.</div>
       </div>
